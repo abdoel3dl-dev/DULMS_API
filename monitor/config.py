@@ -117,12 +117,9 @@ class Settings:
                 raise ConfigError("Meta WhatsApp settings are incomplete.")
         elif self.whatsapp_provider not in {"console", "none"}:
             raise ConfigError(f"Unknown WHATSAPP_PROVIDER: {self.whatsapp_provider}")
-        if self.calendar_enabled:
-            if not (self.google_client_id and self.google_client_secret and self.google_refresh_token):
-                raise ConfigError(
-                    "Calendar sync is enabled but GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and "
-                    "GOOGLE_REFRESH_TOKEN are missing. Run scripts/google_auth.py first."
-                )
+    @property
+    def calendar_configured(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret and self.google_refresh_token)
 
 
 class ConfigError(RuntimeError):

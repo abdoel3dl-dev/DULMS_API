@@ -161,12 +161,21 @@ def run(argv: Optional[List[str]] = None) -> int:
 
     calendar_result: Optional[Dict[str, Any]] = None
     calendar_state: Dict[str, Dict[str, str]] = dict(state.get("calendar") or {})
-    if settings.calendar_enabled and not settings.dry_run:
+    calendar_enabled = settings.calendar_enabled and settings.calendar_configured
+    if settings.calendar_enabled and not settings.calendar_configured:
+        calendar_result = {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "error": "not configured yet (missing GOOGLE_* secrets)",
+        }
+        errors.append("Google Calendar not configured; sync skipped.")
+    elif calendar_enabled and not settings.dry_run:
         calendar_result = sync_calendar(items, settings, calendar_state, now)
         if calendar_result.get("error"):
             errors.append(f"Calendar: {calendar_result['error']}")
         LOGGER.info("Calendar sync: %s", calendar_result)
-    elif settings.dry_run and settings.calendar_enabled:
+    elif settings.dry_run and calendar_enabled:
         calendar_result = {"created": 0, "updated": 0, "unchanged": 0, "error": "dry run - skipped", "skipped": 1}
 
     report = build_report(
@@ -179,7 +188,7 @@ def run(argv: Optional[List[str]] = None) -> int:
         warnings=warnings_now,
         now=now,
         errors=errors,
-        calendar_result=calendar_result if settings.calendar_enabled else None,
+        calendar_result=calendar_result,
         baseline=baseline,
     )
 
