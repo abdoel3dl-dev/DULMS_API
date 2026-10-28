@@ -91,3 +91,11 @@ def test_seen_notification_ignored():
     notification = PortalNotification(notification_id="1", text="Added Quiz", sender="Dr. X", date=NOW)
     changes = _run(notifications=[notification], seen_notifications=["1"])
     assert not any(change.kind == "notification" for change in changes)
+
+
+def test_assignment_calendar_event_is_due_block():
+    from monitor.gcal import _event_times
+    item = _item()
+    start, end = _event_times(item)
+    assert end == item.end
+    assert (end - start).total_seconds() == 1800

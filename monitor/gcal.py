@@ -18,6 +18,8 @@ LOGGER = logging.getLogger(__name__)
 
 SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 _PREFIX = {"assignment": "Due", "quiz": "Quiz", "exam": "Exam"}
+# Bump when event layout changes so existing events are patched, not skipped.
+EVENT_VERSION = "2"
 
 
 def calendar_service(settings: Settings, scopes: Optional[List[str]] = None):
@@ -34,7 +36,9 @@ def calendar_service(settings: Settings, scopes: Optional[List[str]] = None):
 
 
 def _event_times(item: AcademicItem) -> Optional[tuple[datetime, datetime]]:
-    if item.start and item.end:
+    if item.kind == "assignment" and item.end:
+        start, end = item.end - timedelta(minutes=30), item.end
+    elif item.start and item.end:
         start, end = item.start, item.end
     elif item.end:
         start, end = item.end - timedelta(minutes=30), item.end
@@ -108,7 +112,7 @@ def sync_calendar(
         moment = times[1] if item.kind == "assignment" else times[0]
         if not (horizon_start <= moment <= horizon_end):
             continue
-        fingerprint = item.fingerprint()
+        fingerprint = f"{item.fingerprint()}:v{EVENT_VERSION}"
         previous = calendar_state.get(item.key) or {}
         body = _event_body(item, settings, times)
 
