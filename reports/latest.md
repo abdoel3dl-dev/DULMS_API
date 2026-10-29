@@ -1,12 +1,12 @@
-DULMS Monitor Report - Thu, 29 Oct 2026 01:49 AM (Cairo)
+DULMS Monitor Report - Thu, 29 Oct 2026 07:37 AM (Cairo)
 Abdelrahman Mohamed Naeem Aladl | 42511119 | Level 2 | Artificial Intelligence | Fall - 2026-2027
 
 CHANGES SINCE LAST CHECK
 - No changes.
 
 UPCOMING (NEXT 2 DAYS)
-- ASSIGNMENT: CSC213 - assign. 2 - due Fri, 30 Oct 2026 04:01 PM (in 1d 14h)
-- ASSIGNMENT: CSC214 - assignment_1_subnetting - due Fri, 30 Oct 2026 11:30 PM (in 1d 21h)
+- ASSIGNMENT: CSC213 - assign. 2 - due Fri, 30 Oct 2026 04:01 PM (in 1d 8h)
+- ASSIGNMENT: CSC214 - assignment_1_subnetting - due Fri, 30 Oct 2026 11:30 PM (in 1d 15h)
 
 ABSENCES
 - AI215: 4 absent of 10 recorded - 3/6 / 1/6 - latest 26 Oct
