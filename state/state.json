@@ -165,15 +165,15 @@
       "updated_at": "2026-10-29T20:38:16.479974+03:00"
     },
     "assignment:18830": {
-      "completed_at": null,
+      "completed_at": "2026-10-29T22:41:04.137436+03:00",
       "day_sent": false,
       "last_alert_at": "2026-10-29T20:38:16.479974+03:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-10-29T23:38:16.479974+03:00",
+      "next_alert_at": null,
       "stage": "final-24h",
       "started_sent": false,
-      "updated_at": "2026-10-29T20:38:16.479974+03:00"
+      "updated_at": "2026-10-29T22:41:04.137436+03:00"
     },
     "quiz:32820": {
       "completed_at": "2026-10-29T14:35:47.160591+03:00",
@@ -229,6 +229,17 @@
       "stage": null,
       "started_sent": false,
       "updated_at": null
+    },
+    "quiz:34628": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
     }
   },
   "calendar": {
@@ -246,11 +257,15 @@
     },
     "assignment:18830": {
       "event_id": "90jsl2grhab89iuhvfalckfb6g",
-      "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5:active:v3"
+      "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5:submitted:v3"
     },
     "quiz:34379": {
       "event_id": "slal4ei6jjnnos22rpeoppad34",
       "fingerprint": "47ccca8621047ba2cb3eba231bf7644401781c3e:missed:v3"
+    },
+    "quiz:34628": {
+      "event_id": "c139lh4n9qtk4ie26lpsimth18",
+      "fingerprint": "1dbedd2078e1edb2b8fa3b8b46a9682c1ecad79f:active:v3"
     }
   },
   "digest_last_slot": "2026-10-29T19:00:00+03:00",
@@ -403,7 +418,7 @@
         "answer_id": 3220304,
         "ended": false,
         "late": false,
-        "remaining": "3 days, 4 hours",
+        "remaining": "3 days, 2 hours",
         "submitted": true
       },
       "end": "2026-11-02T00:00:00+02:00",
@@ -423,7 +438,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "1 days, 3 hours",
+        "remaining": "1 days, 1 hours",
         "submitted": false
       },
       "end": "2026-10-30T23:30:00+02:00",
@@ -440,11 +455,11 @@
       "course_code": "CSC213",
       "course_name": "Data Mining and Exploration",
       "details": {
-        "answer_id": null,
+        "answer_id": 3240634,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 20 hours",
-        "submitted": false
+        "remaining": "0 days, 18 hours",
+        "submitted": true
       },
       "end": "2026-10-30T16:01:00+02:00",
       "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5",
@@ -560,15 +575,37 @@
       "title": "Quiz_13",
       "uid": "34379",
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34628": {
+      "course_code": "CSC214",
+      "course_name": "Computer Networks and Data Communication",
+      "details": {
+        "attempts": 0,
+        "ended": false,
+        "in_progress": false,
+        "remaining": "4 days, 0 hours",
+        "started": false,
+        "submitted": false
+      },
+      "end": "2026-11-02T22:50:00+02:00",
+      "fingerprint": "1dbedd2078e1edb2b8fa3b8b46a9682c1ecad79f",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-02T22:45:00+02:00",
+      "title": "Quiz_3",
+      "uid": "34628",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-10-29T20:38:16.479974+03:00",
+  "last_run": "2026-10-29T22:41:04.137436+03:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-10-29T22:38:16.479974+03:00",
+  "next_check_at": "2026-10-30T06:30:00+02:00",
   "notifications": [
+    "3837605",
     "3805811",
     "3764287",
     "3709974",
@@ -587,7 +624,7 @@
     "student_id": 42511119,
     "student_status": 1
   },
-  "runs": 7,
+  "runs": 8,
   "version": 2,
   "warnings": 4
 }
