@@ -156,24 +156,24 @@
     "assignment:18760": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": "2026-10-29T14:35:47.160591+03:00",
+      "last_alert_at": "2026-10-29T20:38:16.479974+03:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-10-29T20:35:47.160591+03:00",
+      "next_alert_at": "2026-10-30T02:38:16.479974+02:00",
       "stage": "danger-48h",
       "started_sent": false,
-      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+      "updated_at": "2026-10-29T20:38:16.479974+03:00"
     },
     "assignment:18830": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": "2026-10-29T14:35:47.160591+03:00",
+      "last_alert_at": "2026-10-29T20:38:16.479974+03:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-10-29T20:35:47.160591+03:00",
-      "stage": "danger-48h",
+      "next_alert_at": "2026-10-29T23:38:16.479974+03:00",
+      "stage": "final-24h",
       "started_sent": false,
-      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+      "updated_at": "2026-10-29T20:38:16.479974+03:00"
     },
     "quiz:32820": {
       "completed_at": "2026-10-29T14:35:47.160591+03:00",
@@ -403,7 +403,7 @@
         "answer_id": 3220304,
         "ended": false,
         "late": false,
-        "remaining": "3 days, 5 hours",
+        "remaining": "3 days, 4 hours",
         "submitted": true
       },
       "end": "2026-11-02T00:00:00+02:00",
@@ -423,7 +423,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "1 days, 4 hours",
+        "remaining": "1 days, 3 hours",
         "submitted": false
       },
       "end": "2026-10-30T23:30:00+02:00",
@@ -443,7 +443,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 21 hours",
+        "remaining": "0 days, 20 hours",
         "submitted": false
       },
       "end": "2026-10-30T16:01:00+02:00",
@@ -562,12 +562,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-10-29T19:41:54.012951+03:00",
+  "last_run": "2026-10-29T20:38:16.479974+03:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-10-29T20:35:47.160591+03:00",
+  "next_check_at": "2026-10-29T22:38:16.479974+03:00",
   "notifications": [
     "3805811",
     "3764287",
@@ -587,7 +587,7 @@
     "student_id": 42511119,
     "student_status": 1
   },
-  "runs": 6,
+  "runs": 7,
   "version": 2,
   "warnings": 4
 }
