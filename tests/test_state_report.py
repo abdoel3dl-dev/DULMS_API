@@ -46,8 +46,10 @@ def test_report_contains_core_sections():
         calendar_result={"created": 1, "updated": 0, "unchanged": 0},
     )
     assert "DULMS Monitor Report" in report
+    assert "PENDING WORK (NOT SUBMITTED)" in report
     assert "UPCOMING" in report
-    assert "CSC213 - assign. 2" in report
+    assert "CSC213 - assign. 2 - due Fri, 30 Oct 2026 04:01 PM (in 1d 9h)" in report
+    assert "due due" not in report
     assert "ABSENCES" in report
     assert "CSC214: 1 absent of 5 recorded" in report
     assert "GOOGLE CALENDAR" in report

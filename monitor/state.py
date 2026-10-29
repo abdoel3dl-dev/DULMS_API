@@ -14,7 +14,7 @@ from .dates import from_iso
 
 LOGGER = logging.getLogger(__name__)
 
-STATE_VERSION = 1
+STATE_VERSION = 2
 
 
 def default_state() -> Dict[str, Any]:
@@ -30,6 +30,9 @@ def default_state() -> Dict[str, Any]:
         "messages": [],
         "warnings": 0,
         "calendar": {},
+        "alerts": {},
+        "digest_last_slot": None,
+        "next_check_at": None,
         "pending_report": None,
     }
 
@@ -49,8 +52,9 @@ class StateStore:
             return default_state()
         state = default_state()
         state.update(data)
-        if state.get("version") != STATE_VERSION:
+        if state.get("version") not in {1, STATE_VERSION}:
             state["initialized"] = False
+        state["version"] = STATE_VERSION
         return state
 
     def save(self, state: Dict[str, Any]) -> None:

@@ -114,6 +114,7 @@ class Portal:
                         max_grade=_number(assignment.get("MaximumGrade")),
                         url=f"{self.base_url}/Assignment/AssignmentStudentList",
                         details={
+                            "submitted": assignment.get("AssignmentAnswerId") is not None,
                             "late": bool(assignment.get("IsLate")),
                             "ended": bool(assignment.get("IsEnded")),
                             "answer_id": assignment.get("AssignmentAnswerId"),
@@ -143,6 +144,8 @@ class Portal:
                     max_grade=_number(quiz.get("MaxGrade")),
                     url=f"{self.base_url}/Quizzes/StudentQuizzes",
                     details={
+                        "submitted": bool(quiz.get("AttemptsNo")),
+                        "in_progress": bool(quiz.get("Inprogress")),
                         "ended": bool(quiz.get("IsEnded")),
                         "started": bool(quiz.get("IsStarted")),
                         "attempts": quiz.get("AttemptsNo"),

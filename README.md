@@ -91,23 +91,39 @@ if __name__ == "__main__":
 
 You can find more detailed usage examples in the `examples/` directory.
 
-## Twice-Daily Monitor (GitHub Actions)
+## Adaptive Monitor (GitHub Actions)
 
-`monitor/` is a scheduled service that checks DULMS twice a day, reports changes to
-WhatsApp and mirrors academic events to Google Calendar. State is committed back to
-the repository so alerts are deduplicated between runs.
+`monitor/` checks DULMS every 30 minutes, sends adaptive WhatsApp alerts, twice-daily
+digests and mirrors academic events to Google Calendar. Most scheduled runs exit in
+seconds through a `next_check_at` gate; a full portal check happens at least every two
+hours, and more often as deadlines approach.
 
 What it reports:
 
 - New or updated quizzes, assignments and exams
-- Deadlines and quiz windows within the next 2 days (today is flagged critical)
+- Escalating reminders for unsubmitted work (see policy below)
+- Live quiz alerts when a window opens and one-time missed-deadline warnings
 - New absences per course plus the official absence-warning counter
 - New notifications and messages
 - Newly published grades
-- A summary of upcoming work and absence ratios on every run
+- A summary of pending work and absence ratios in the 07:00/19:00 digests
 
-Google Calendar receives one event per assignment deadline, quiz window and exam.
-Events are updated in place when dates or titles change.
+Alert policy (Cairo time, per item; stops automatically once DULMS shows a submission):
+
+| Situation | Cadence |
+| --- | --- |
+| Assignment more than 48h away | digest mentions only |
+| 48h / 24h / 12h / 6h zones | every 6h / 3h / 2h / 1h |
+| Final 2 hours | every 30 minutes |
+| Quiz day (before start) | every 2 hours |
+| Final hour before a quiz | every 30 minutes |
+| Quiz window open | immediate alert, then quiet |
+| Quiet hours 23:00-06:30 | non-critical alerts deferred to 06:30 |
+
+Google Calendar receives one event per assignment deadline, quiz window and exam plus
+per-event popup reminders (24h/6h/2h/1h/30m for assignments, 2h/1h/30m/10m for quizzes).
+Events are patched in place; submitted work becomes a green `Done:` event with no
+reminders and missed work a red `MISSED:` event.
 
 ### 1. WhatsApp setup (CallMeBot, free)
 
@@ -152,23 +168,28 @@ Optionally set the target calendar with a repository variable
 
 ### 3. Schedule and operations
 
-`.github/workflows/monitor.yml` runs at 04:00 and 16:00 UTC, which is 07:00 and
-19:00 in Cairo during summer time (one hour earlier in winter). Each run installs
-dependencies, runs the tests, sends the report, syncs the calendar, uploads the
-report artifact and commits `state/state.json` + `reports/latest.md`.
+`.github/workflows/monitor.yml` runs every 30 minutes. The first step reads
+`next_check_at` from the state branch and skips the job when nothing is due, so
+dependencies and the portal login only run when needed. Digests go out at 07:00 and
+19:00 Cairo; adaptive alerts follow the policy above.
+
+Runtime data lives on the orphan `monitor-state` branch (`state/state.json` and
+`reports/latest.md`) instead of `main`, keeping the code history clean. The workflow
+checks it out into `_state`, then commits updates back with `[skip ci]`.
 
 Manual run:
 
 ```bash
-gh workflow run monitor.yml -f dry_run=true   # preview without sending/saving
-gh workflow run monitor.yml                   # real run
+gh workflow run monitor.yml -f dry_run=true    # preview without sending/saving
+gh workflow run monitor.yml -f force=true      # ignore the gate and run now
+gh workflow run monitor.yml -f init_state=true # re-baseline without alert spam
 ```
 
 Local preview:
 
 ```bash
 set -a; source .env; set +a
-CALENDAR_ENABLED=false WHATSAPP_PROVIDER=console python -m monitor.main --dry-run
+CALENDAR_ENABLED=false WHATSAPP_PROVIDER=console python -m monitor.main --dry-run --console
 python -m pytest -q
 ```
 

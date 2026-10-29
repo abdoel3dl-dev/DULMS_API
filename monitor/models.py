@@ -39,6 +39,22 @@ class AcademicItem:
         return f"{self.kind}:{self.uid}"
 
     @property
+    def submitted(self) -> bool:
+        return bool(self.details.get("submitted"))
+
+    @property
+    def late(self) -> bool:
+        return bool(self.details.get("late"))
+
+    @property
+    def status_label(self) -> str:
+        if self.submitted:
+            return "submitted late" if self.late else "submitted"
+        if self.end and self.end < datetime.now(self.end.tzinfo):
+            return "not submitted - overdue"
+        return "not submitted"
+
+    @property
     def label(self) -> str:
         course = self.course_code or self.course_name
         return f"{course} - {self.title}" if course else self.title

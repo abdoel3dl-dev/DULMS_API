@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from typing import Dict, Iterable, List, Optional
 from zoneinfo import ZoneInfo
 
+from .alerts import Alert
 from .config import Settings
 from .dates import format_local, human_delta
 from .models import AbsenceInfo, AcademicItem, Change
@@ -72,6 +73,28 @@ def build_report(
     work_changes = [
         c for c in changes if c.kind not in {"notification", "message", "deadline", "deadline_today"}
     ]
+
+    pending_horizon = now + timedelta(days=settings.pending_horizon_days)
+    overdue_floor = now - timedelta(days=3)
+    pending = [
+        item
+        for item in items
+        if item.kind in {"assignment", "quiz"}
+        and not item.submitted
+        and item.end is not None
+        and overdue_floor <= item.end <= pending_horizon
+    ]
+    pending.sort(key=lambda item: item.end)
+
+    lines.append("PENDING WORK (NOT SUBMITTED)")
+    if pending:
+        for item in pending:
+            overdue = item.end < now
+            marker = "[OVERDUE] " if overdue else ""
+            lines.append(f"- {marker}{item.label} - {_item_due(item, now, tz)}")
+    else:
+        lines.append("- Nothing pending.")
+    lines.append("")
 
     lines.append("CHANGES SINCE LAST CHECK")
     if work_changes:
@@ -142,4 +165,17 @@ def build_report(
 
     lines.append("--")
     lines.append("Generated automatically by DULMS Monitor.")
+    return "\n".join(lines).strip() + "\n"
+
+
+def build_alert_text(alerts: List[Alert], now: datetime, tz: ZoneInfo) -> str:
+    """Compact message for an intraday escalation."""
+    lines = [f"DULMS ALERT - {format_local(now, tz, '%a, %d %b %Y %I:%M %p')} (Cairo)"]
+    for alert in alerts:
+        priority = alert.priority.upper()
+        lines.append(f"- [{priority}] {alert.title}")
+        if alert.body:
+            lines.append(f"  {alert.body}")
+    lines.append("")
+    lines.append("Alerts stop automatically when DULMS records the submission.")
     return "\n".join(lines).strip() + "\n"

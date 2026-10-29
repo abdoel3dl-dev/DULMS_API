@@ -65,8 +65,15 @@ class Settings:
     calendar_lookback_days: int = 3
 
     deadline_window_days: int = 2
+    alerts_enabled: bool = True
+    quiet_start: str = "23:00"
+    quiet_end: str = "06:30"
+    digest_times: str = "07:00,19:00"
+    refresh_interval_minutes: int = 120
+    pending_horizon_days: int = 14
     dry_run: bool = False
     init_state: bool = False
+    force_run: bool = False
 
     timezone: ZoneInfo = field(init=False, repr=False)
 
@@ -99,8 +106,15 @@ class Settings:
             calendar_lookahead_days=_env_int("CALENDAR_LOOKAHEAD_DAYS", 60),
             calendar_lookback_days=_env_int("CALENDAR_LOOKBACK_DAYS", 3),
             deadline_window_days=_env_int("DEADLINE_WINDOW_DAYS", 2),
+            alerts_enabled=_env_bool("ALERTS_ENABLED", True),
+            quiet_start=_env("QUIET_START", "23:00") or "23:00",
+            quiet_end=_env("QUIET_END", "06:30") or "06:30",
+            digest_times=_env("DIGEST_TIMES", "07:00,19:00") or "07:00,19:00",
+            refresh_interval_minutes=_env_int("REFRESH_INTERVAL_MINUTES", 120),
+            pending_horizon_days=_env_int("PENDING_HORIZON_DAYS", 14),
             dry_run=_env_bool("DRY_RUN", False),
             init_state=_env_bool("INIT_STATE", False),
+            force_run=_env_bool("FORCE_RUN", False),
         )
 
     def validate(self) -> None:
@@ -117,6 +131,7 @@ class Settings:
                 raise ConfigError("Meta WhatsApp settings are incomplete.")
         elif self.whatsapp_provider not in {"console", "none"}:
             raise ConfigError(f"Unknown WHATSAPP_PROVIDER: {self.whatsapp_provider}")
+
     @property
     def calendar_configured(self) -> bool:
         return bool(self.google_client_id and self.google_client_secret and self.google_refresh_token)

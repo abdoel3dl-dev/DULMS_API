@@ -19,7 +19,13 @@ LOGGER = logging.getLogger(__name__)
 SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 _PREFIX = {"assignment": "Due", "quiz": "Quiz", "exam": "Exam"}
 # Bump when event layout changes so existing events are patched, not skipped.
-EVENT_VERSION = "2"
+EVENT_VERSION = "3"
+
+_REMINDERS = {
+    "assignment": [1440, 360, 120, 60, 30],
+    "quiz": [120, 60, 30, 10, 0],
+    "exam": [10080, 4320, 1440, 60, 0],
+}
 
 
 def calendar_service(settings: Settings, scopes: Optional[List[str]] = None):
@@ -51,14 +57,32 @@ def _event_times(item: AcademicItem) -> Optional[tuple[datetime, datetime]]:
     return start, end
 
 
-def _event_body(item: AcademicItem, settings: Settings, times: tuple[datetime, datetime]) -> Dict[str, Any]:
+def _status(item: AcademicItem, now: datetime) -> str:
+    if item.kind in {"assignment", "quiz"} and item.submitted:
+        return "submitted"
+    moment = item.end or item.start
+    if item.kind in {"assignment", "quiz"} and moment and moment < now:
+        return "missed"
+    return "active"
+
+
+def _event_body(
+    item: AcademicItem, settings: Settings, times: tuple[datetime, datetime], now: datetime
+) -> Dict[str, Any]:
     start, end = times
+    status = _status(item, now)
     prefix = _PREFIX.get(item.kind, "DULMS")
-    summary = f"{prefix}: {item.label}"
+    if status == "submitted":
+        summary = f"Done: {item.label}"
+    elif status == "missed":
+        summary = f"MISSED: {item.label}"
+    else:
+        summary = f"{prefix}: {item.label}"
     description_lines = [
         f"DULMS {item.kind}",
         f"Course: {item.course_code} {item.course_name}".strip(),
         f"Title: {item.title}",
+        f"Status: {item.status_label}",
     ]
     if item.grade is not None:
         description_lines.append(f"Grade: {item.grade:g} / {item.max_grade:g}" if item.max_grade else f"Grade: {item.grade:g}")
@@ -66,20 +90,22 @@ def _event_body(item: AcademicItem, settings: Settings, times: tuple[datetime, d
         description_lines.append(item.url)
     description_lines.append("Source: DULMS Monitor")
 
+    overrides = [] if status != "active" else [
+        {"method": "popup", "minutes": minutes} for minutes in _REMINDERS.get(item.kind, [60])
+    ]
+
     body: Dict[str, Any] = {
         "summary": summary,
         "description": "\n".join(description_lines),
         "start": {"dateTime": start.isoformat(), "timeZone": settings.timezone_name},
         "end": {"dateTime": end.isoformat(), "timeZone": settings.timezone_name},
-        "reminders": {
-            "useDefault": False,
-            "overrides": [
-                {"method": "popup", "minutes": 60},
-                {"method": "popup", "minutes": 1440},
-            ],
-        },
+        "reminders": {"useDefault": False, "overrides": overrides},
         "extendedProperties": {"private": {"dulmsKey": item.key}},
     }
+    if status == "submitted":
+        body["colorId"] = "2"
+    elif status == "missed":
+        body["colorId"] = "11"
     if item.kind == "exam" and item.details.get("room"):
         body["location"] = str(item.details["room"])
     return body
@@ -112,9 +138,10 @@ def sync_calendar(
         moment = times[1] if item.kind == "assignment" else times[0]
         if not (horizon_start <= moment <= horizon_end):
             continue
-        fingerprint = f"{item.fingerprint()}:v{EVENT_VERSION}"
+        status = _status(item, now)
+        fingerprint = f"{item.fingerprint()}:{status}:v{EVENT_VERSION}"
         previous = calendar_state.get(item.key) or {}
-        body = _event_body(item, settings, times)
+        body = _event_body(item, settings, times, now)
 
         if previous.get("event_id") and previous.get("fingerprint") == fingerprint:
             result["unchanged"] += 1
@@ -150,3 +177,4 @@ def sync_calendar(
             result["error"] = str(exc)
 
     return result
+

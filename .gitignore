@@ -40,3 +40,8 @@ MANIFEST
 # OS
 .DS_Store
 Thumbs.db
+
+# Monitor runtime data lives on the monitor-state branch
+state/
+reports/
+_state/

@@ -2,14 +2,20 @@ name: DULMS Monitor
 
 on:
   schedule:
-    # 04:00 UTC = 07:00 Cairo (summer) / 06:00 Cairo (winter)
-    - cron: "0 4 * * *"
-    # 16:00 UTC = 19:00 Cairo (summer) / 18:00 Cairo (winter)
-    - cron: "0 16 * * *"
+    # Every 30 minutes; the gate inside the job skips most runs instantly.
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Print the report without sending WhatsApp or saving state"
+        description: "Print without sending WhatsApp or saving state"
+        type: boolean
+        default: false
+      force:
+        description: "Ignore next_check_at and run now"
+        type: boolean
+        default: false
+      init_state:
+        description: "Establish a fresh baseline (no new-item alerts)"
         type: boolean
         default: false
 
@@ -25,10 +31,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Checkout state branch
+        uses: actions/checkout@v4
+        with:
+          ref: monitor-state
+          path: _state
+
+      - name: Check if a check is due
+        id: gate
+        env:
+          STATE_PATH: _state/state/state.json
+          FORCE_RUN: ${{ inputs.force || 'false' }}
+          INIT_STATE: ${{ inputs.init_state || 'false' }}
+        run: python .github/scripts/should_run.py
+
       - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -38,12 +59,15 @@ jobs:
             requirements-dev.txt
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements-dev.txt
 
       - name: Run tests
+        if: steps.gate.outputs.run == 'true'
         run: python -m pytest -q
 
       - name: Run monitor
+        if: steps.gate.outputs.run == 'true'
         env:
           DULMS_USERNAME: ${{ secrets.DULMS_USERNAME }}
           DULMS_PASSWORD: ${{ secrets.DULMS_PASSWORD }}
@@ -55,6 +79,8 @@ jobs:
           TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PHONE_NUMBER_ID: ${{ secrets.META_PHONE_NUMBER_ID }}
+          STATE_PATH: _state/state/state.json
+          REPORT_PATH: _state/reports/latest.md
           CALENDAR_ENABLED: "true"
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
@@ -62,28 +88,37 @@ jobs:
           GOOGLE_CALENDAR_ID: ${{ vars.GOOGLE_CALENDAR_ID || 'primary' }}
           REPORT_TIMEZONE: Africa/Cairo
           DEADLINE_WINDOW_DAYS: "2"
+          ALERTS_ENABLED: "true"
+          QUIET_START: "23:00"
+          QUIET_END: "06:30"
+          DIGEST_TIMES: "07:00,19:00"
+          REFRESH_INTERVAL_MINUTES: "120"
+          PENDING_HORIZON_DAYS: "14"
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          FORCE_RUN: ${{ inputs.force || 'false' }}
+          INIT_STATE: ${{ inputs.init_state || 'false' }}
         run: python -m monitor.main
 
       - name: Upload report
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: dulms-report
-          path: reports/latest.md
+          path: _state/reports/latest.md
           if-no-files-found: ignore
           retention-days: 30
 
       - name: Publish job summary
-        if: always()
+        if: always() && steps.gate.outputs.run == 'true'
         run: |
-          if [ -f reports/latest.md ]; then
-            cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f _state/reports/latest.md ]; then
+            cat _state/reports/latest.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Commit state and report
-        if: always() && (github.event_name == 'schedule' || inputs.dry_run != true)
+        if: always() && steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.dry_run != true)
         run: |
+          cd _state
           git config user.name "dulms-monitor"
           git config user.email "dulms-monitor@users.noreply.github.com"
           git add state/state.json reports/latest.md
@@ -92,5 +127,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update DULMS state [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git fetch origin monitor-state
+          git rebase FETCH_HEAD
+          git push origin "HEAD:monitor-state"
