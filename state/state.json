@@ -14,34 +14,33 @@
     "AI216": {
       "absent": 3,
       "attended": 5,
-      "latest": "2026-10-24T00:00:00+03:00",
+      "latest": "2026-10-29T00:00:00+03:00",
       "name": "Machine learning and Pattern Recognition",
       "ratios": [
         "3/6",
-        "0/5"
+        "0/6"
       ],
-      "unknown": 3
+      "unknown": 4
     },
     "BAS211": {
       "absent": 1,
       "attended": 3,
-      "latest": "2026-10-22T00:00:00+03:00",
+      "latest": "2026-10-29T00:00:00+03:00",
       "name": "Numerical Computation",
       "ratios": [
-        "1/5"
+        "1/6"
       ],
-      "unknown": 1
+      "unknown": 2
     },
     "BAS212": {
-      "absent": 1,
+      "absent": 2,
       "attended": 6,
-      "latest": "2026-10-22T00:00:00+03:00",
+      "latest": "2026-10-29T00:00:00+03:00",
       "name": "Operations Research",
       "ratios": [
-        "1/5",
-        "0/5"
+        "1/6"
       ],
-      "unknown": 3
+      "unknown": 4
     },
     "CSC213": {
       "absent": 3,
@@ -66,24 +65,196 @@
       "unknown": 3
     }
   },
+  "alerts": {
+    "assignment:18118": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18214": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18230": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18310": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18384": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18575": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18576": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18622": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18760": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": "2026-10-29T14:35:47.160591+03:00",
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": "2026-10-29T20:35:47.160591+03:00",
+      "stage": "danger-48h",
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "assignment:18830": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": "2026-10-29T14:35:47.160591+03:00",
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": "2026-10-29T20:35:47.160591+03:00",
+      "stage": "danger-48h",
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "quiz:32820": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "quiz:32958": {
+      "completed_at": "2026-10-29T14:35:47.160591+03:00",
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": "2026-10-29T14:35:47.160591+03:00"
+    },
+    "quiz:33471": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": true,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    },
+    "quiz:34065": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": true,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    },
+    "quiz:34379": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": true,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    }
+  },
   "calendar": {
     "assignment:18384": {
       "event_id": "s225rvuqo0glhrn47dkq5fsou0",
-      "fingerprint": "b926140d77853ceaa940f9de8d4f4a5b92a48b91:v2"
+      "fingerprint": "b926140d77853ceaa940f9de8d4f4a5b92a48b91:submitted:v3"
+    },
+    "assignment:18622": {
+      "event_id": "sujjmfr9t5e6k04i0dffnk5s9o",
+      "fingerprint": "c3e6d28774780967ea8e974a8894628dfe745e1f:submitted:v3"
     },
     "assignment:18760": {
       "event_id": "usmks109q5a7d2qikgo10nq74o",
-      "fingerprint": "d2ac380265e7f8fe5fe88e16db3fe0eddbc6ea3a:v2"
+      "fingerprint": "d2ac380265e7f8fe5fe88e16db3fe0eddbc6ea3a:active:v3"
     },
     "assignment:18830": {
       "event_id": "90jsl2grhab89iuhvfalckfb6g",
-      "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5:v2"
+      "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5:active:v3"
     },
     "quiz:34379": {
       "event_id": "slal4ei6jjnnos22rpeoppad34",
-      "fingerprint": "47ccca8621047ba2cb3eba231bf7644401781c3e:v2"
+      "fingerprint": "47ccca8621047ba2cb3eba231bf7644401781c3e:missed:v3"
     }
   },
+  "digest_last_slot": null,
   "initialized": true,
   "items": {
     "assignment:18118": {
@@ -93,7 +264,8 @@
         "answer_id": 3107532,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-09-30T00:00:00+03:00",
       "fingerprint": "6c304c7e1d59adf4f8277a8c25384dcc50886787",
@@ -112,7 +284,8 @@
         "answer_id": 3121812,
         "ended": true,
         "late": true,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-08T00:00:00+03:00",
       "fingerprint": "300228dd4e564aed78dea7820a7f81942cda2596",
@@ -131,7 +304,8 @@
         "answer_id": 3119525,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-06T00:50:00+03:00",
       "fingerprint": "326c5a80cad52f75531ccffb5941faacde0fb0a6",
@@ -150,7 +324,8 @@
         "answer_id": 3163760,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-17T23:00:00+03:00",
       "fingerprint": "39ec10019c701629c4adc1882e82b5b923fdf36b",
@@ -169,7 +344,8 @@
         "answer_id": 3163820,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-27T00:00:00+03:00",
       "fingerprint": "b926140d77853ceaa940f9de8d4f4a5b92a48b91",
@@ -188,7 +364,8 @@
         "answer_id": 3198553,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-24T00:00:00+03:00",
       "fingerprint": "53c86bc9c29ab07feb9fac863efcc6a19d7b5a89",
@@ -207,7 +384,8 @@
         "answer_id": 3198557,
         "ended": true,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "0 days, 0 hours",
+        "submitted": true
       },
       "end": "2026-10-24T00:00:00+03:00",
       "fingerprint": "2d04dfde653f1677697b838b4462a42901f56e65",
@@ -224,12 +402,13 @@
       "course_name": "Machine learning and Pattern Recognition",
       "details": {
         "answer_id": 3220304,
-        "ended": true,
+        "ended": false,
         "late": false,
-        "remaining": "0 days, 0 hours"
+        "remaining": "3 days, 10 hours",
+        "submitted": true
       },
-      "end": "2026-10-26T00:00:00+03:00",
-      "fingerprint": "98754c1a536c7c90128b622756d5dd94fb0c9bf1",
+      "end": "2026-11-02T00:00:00+02:00",
+      "fingerprint": "c3e6d28774780967ea8e974a8894628dfe745e1f",
       "grade": null,
       "kind": "assignment",
       "max_grade": 5.0,
@@ -245,7 +424,8 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "1 days, 22 hours"
+        "remaining": "1 days, 9 hours",
+        "submitted": false
       },
       "end": "2026-10-30T23:30:00+02:00",
       "fingerprint": "d2ac380265e7f8fe5fe88e16db3fe0eddbc6ea3a",
@@ -264,7 +444,8 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "1 days, 15 hours"
+        "remaining": "1 days, 2 hours",
+        "submitted": false
       },
       "end": "2026-10-30T16:01:00+02:00",
       "fingerprint": "ec60300e73f289d0f5032b611677bb31fb8651d5",
@@ -282,8 +463,10 @@
       "details": {
         "attempts": 1,
         "ended": true,
+        "in_progress": false,
         "remaining": "0 days, 0 hours",
-        "started": true
+        "started": true,
+        "submitted": true
       },
       "end": "2026-10-06T20:05:00+03:00",
       "fingerprint": "39c45159c6e2fdc5e5d17b67b57b7752cf26db33",
@@ -301,8 +484,10 @@
       "details": {
         "attempts": 1,
         "ended": true,
+        "in_progress": false,
         "remaining": "0 days, 0 hours",
-        "started": true
+        "started": true,
+        "submitted": true
       },
       "end": "2026-10-08T21:15:00+03:00",
       "fingerprint": "129a6959dda8f1222ce8d69735a85785860035b1",
@@ -320,8 +505,10 @@
       "details": {
         "attempts": 0,
         "ended": true,
+        "in_progress": false,
         "remaining": "0 days, 0 hours",
-        "started": true
+        "started": true,
+        "submitted": false
       },
       "end": "2026-10-18T22:10:00+03:00",
       "fingerprint": "ab01ea756f5baf45696aec1d0fab2ab8fb95c14a",
@@ -339,8 +526,10 @@
       "details": {
         "attempts": 0,
         "ended": true,
+        "in_progress": false,
         "remaining": "0 days, 0 hours",
-        "started": true
+        "started": true,
+        "submitted": false
       },
       "end": "2026-10-24T19:07:00+03:00",
       "fingerprint": "309e5c48cdf3172de08f79409e1c159ba6cd69e9",
@@ -358,8 +547,10 @@
       "details": {
         "attempts": 0,
         "ended": true,
+        "in_progress": false,
         "remaining": "0 days, 0 hours",
-        "started": true
+        "started": true,
+        "submitted": false
       },
       "end": "2026-10-27T22:05:00+03:00",
       "fingerprint": "47ccca8621047ba2cb3eba231bf7644401781c3e",
@@ -372,11 +563,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-10-29T01:49:40.455746+03:00",
+  "last_run": "2026-10-29T14:35:47.160591+03:00",
   "messages": [
     "4841",
     "4842"
   ],
+  "next_check_at": "2026-10-29T16:35:47.160591+03:00",
   "notifications": [
     "3805811",
     "3764287",
@@ -396,7 +588,7 @@
     "student_id": 42511119,
     "student_status": 1
   },
-  "runs": 3,
-  "version": 1,
+  "runs": 4,
+  "version": 2,
   "warnings": 4
 }
