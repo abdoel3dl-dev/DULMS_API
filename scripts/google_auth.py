@@ -65,6 +65,7 @@ def main() -> None:
         open_browser=not args.no_browser,
         authorization_prompt_message="Open this URL to authorize DULMS Monitor: {url}",
         success_message="Authorization complete. You can close this browser tab.",
+        prompt="consent",
     )
 
     print()
