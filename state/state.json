@@ -156,13 +156,13 @@
     "assignment:18760": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": "2026-10-30T06:36:25.815196+02:00",
+      "last_alert_at": "2026-10-30T09:50:54.943915+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-10-30T09:36:25.815196+02:00",
+      "next_alert_at": "2026-10-30T12:50:54.943915+02:00",
       "stage": "final-24h",
       "started_sent": false,
-      "updated_at": "2026-10-30T06:36:25.815196+02:00"
+      "updated_at": "2026-10-30T09:50:54.943915+02:00"
     },
     "assignment:18830": {
       "completed_at": "2026-10-29T22:41:04.137436+03:00",
@@ -418,7 +418,7 @@
         "answer_id": 3220304,
         "ended": false,
         "late": false,
-        "remaining": "2 days, 17 hours",
+        "remaining": "2 days, 15 hours",
         "submitted": true
       },
       "end": "2026-11-02T00:00:00+02:00",
@@ -438,7 +438,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 16 hours",
+        "remaining": "0 days, 14 hours",
         "submitted": false
       },
       "end": "2026-10-30T23:30:00+02:00",
@@ -458,7 +458,7 @@
         "answer_id": 3240634,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 9 hours",
+        "remaining": "0 days, 7 hours",
         "submitted": true
       },
       "end": "2026-10-30T16:01:00+02:00",
@@ -583,7 +583,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "3 days, 15 hours",
+        "remaining": "3 days, 13 hours",
         "started": false,
         "submitted": false
       },
@@ -598,12 +598,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-10-30T07:34:17.635116+02:00",
+  "last_run": "2026-10-30T09:50:54.943915+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-10-30T09:34:17.635116+02:00",
+  "next_check_at": "2026-10-30T11:50:54.943915+02:00",
   "notifications": [
     "3837605",
     "3805811",
@@ -624,7 +624,7 @@
     "student_id": 42511119,
     "student_status": 1
   },
-  "runs": 10,
+  "runs": 11,
   "version": 2,
   "warnings": 4
 }
