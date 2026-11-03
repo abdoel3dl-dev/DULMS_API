@@ -1,5 +1,7 @@
-DULMS ALERT - Mon, 02 Nov 2026 09:44 PM (Cairo)
-- [HIGH] QUIZ in 60 min: CSC214 - Quiz_3
-  Starts 10:45 PM and closes Mon 02 Nov 10:50 PM. Status: not submitted.
+DULMS ALERT - Tue, 03 Nov 2026 06:42 AM (Cairo)
+- [HIGH] Quiz today: AI215 - Quiz_9
+  Starts 10:00 PM and closes Tue 03 Nov 10:10 PM. Status: not submitted.
+- [NORMAL] AI215 - Assignmet 2 due soon
+  Due Thu 05 Nov 12:00 AM (in 1d 17h). Status: not submitted.
 
 Alerts stop automatically when DULMS records the submission.
