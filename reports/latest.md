@@ -1,5 +1,7 @@
-DULMS ALERT - Thu, 05 Nov 2026 03:43 PM (Cairo)
-- [HIGH] CSC213 - assignment 1 due soon
-  Due Fri 06 Nov 12:00 AM (in 8h 16m). Status: not submitted.
+DULMS ALERT - Thu, 05 Nov 2026 04:50 PM (Cairo)
+- [HIGH] Quiz today: CSC213 - Quiz_6
+  Starts 07:30 PM and closes Thu 05 Nov 07:35 PM. Status: not submitted.
+- [HIGH] Quiz today: BAS212 - Quiz_10
+  Starts 09:30 PM and closes Thu 05 Nov 09:45 PM. Status: not submitted.
 
 Alerts stop automatically when DULMS records the submission.
