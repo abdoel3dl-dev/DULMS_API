@@ -330,15 +330,15 @@
       "updated_at": "2026-11-03T22:38:19.956525+02:00"
     },
     "quiz:34858": {
-      "completed_at": null,
+      "completed_at": "2026-11-06T15:38:13.342555+02:00",
       "day_sent": false,
       "last_alert_at": "2026-11-06T13:23:28.115528+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-11-06T15:23:28.115528+02:00",
+      "next_alert_at": null,
       "stage": "quiz-day",
       "started_sent": false,
-      "updated_at": "2026-11-06T13:23:28.115528+02:00"
+      "updated_at": "2026-11-06T15:38:13.342555+02:00"
     },
     "quiz:34948": {
       "completed_at": "2026-11-04T06:45:14.912101+02:00",
@@ -675,7 +675,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "23 days, 11 hours",
+        "remaining": "23 days, 9 hours",
         "submitted": false
       },
       "end": "2026-11-30T00:00:00+02:00",
@@ -695,7 +695,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "9 days, 11 hours",
+        "remaining": "9 days, 9 hours",
         "submitted": false
       },
       "end": "2026-11-16T00:00:00+02:00",
@@ -715,7 +715,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 12 hours",
+        "remaining": "0 days, 10 hours",
         "submitted": false
       },
       "end": "2026-11-07T01:38:00+02:00",
@@ -735,7 +735,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 12 hours",
+        "remaining": "0 days, 10 hours",
         "submitted": false
       },
       "end": "2026-11-07T01:40:00+02:00",
@@ -920,12 +920,12 @@
       "course_code": "AI215",
       "course_name": "Digital Logic Design",
       "details": {
-        "attempts": 0,
+        "attempts": 1,
         "ended": false,
-        "in_progress": false,
-        "remaining": "0 days, 2 hours",
-        "started": false,
-        "submitted": false
+        "in_progress": true,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
       },
       "end": "2026-11-06T15:40:00+02:00",
       "fingerprint": "45028c6566af9aec9ba9702523401bf145e9d4b9",
@@ -980,12 +980,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-11-06T13:23:28.115528+02:00",
+  "last_run": "2026-11-06T15:38:13.342555+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-11-06T15:23:28.115528+02:00",
+  "next_check_at": "2026-11-06T16:03:13.342555+02:00",
   "notifications": [
     "4027630",
     "4026378",
@@ -1022,7 +1022,8 @@
     "student_id": 42511119,
     "student_status": 1
   },
-  "runs": 85,
+  "reminders": {},
+  "runs": 86,
   "version": 2,
   "warnings": 9
 }
