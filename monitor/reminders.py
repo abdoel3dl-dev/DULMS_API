@@ -287,6 +287,11 @@ def _event_slots(item: AcademicItem, settings: Settings, now: datetime) -> List[
             moment = _at(target.date(), hour, 0, tz)
             if moment < target - timedelta(hours=1):
                 add(moment, critical=False)
+    # Hourly during the final six hours, then every 30 minutes in the final
+    # hour.  The final-hour pass is critical so it survives quiet hours.
+    if time_to_start <= timedelta(hours=6):
+        for hours in range(6, 0, -1):
+            add(target - timedelta(hours=hours), critical=False)
     if time_to_start <= timedelta(hours=6):
         for minutes in (60, 30):
             add(target - timedelta(minutes=minutes), critical=True)

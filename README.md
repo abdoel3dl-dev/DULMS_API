@@ -95,9 +95,9 @@ You can find more detailed usage examples in the `examples/` directory.
 
 `monitor/` checks DULMS every 30 minutes, writes adaptive alerts and twice-daily
 digests to the Actions log (WhatsApp is optional), and mirrors academic events to
-Google Calendar. Most scheduled runs exit in seconds through a `next_check_at` gate;
-a full portal check happens at least every two hours, and more often as deadlines
-approach.
+Google Calendar. The workflow runs every 30 minutes and performs a full portal check
+on every run, so deadlines, submissions and new quizzes are picked up within half an
+hour.
 
 What it reports:
 

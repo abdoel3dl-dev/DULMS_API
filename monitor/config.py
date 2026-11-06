@@ -69,7 +69,7 @@ class Settings:
     quiet_start: str = "23:00"
     quiet_end: str = "06:30"
     digest_times: str = "07:00,19:00"
-    refresh_interval_minutes: int = 120
+    refresh_interval_minutes: int = 25
     pending_horizon_days: int = 14
     reminders_enabled: bool = True
     reminder_horizon_days: int = 3
@@ -112,7 +112,7 @@ class Settings:
             quiet_start=_env("QUIET_START", "23:00") or "23:00",
             quiet_end=_env("QUIET_END", "06:30") or "06:30",
             digest_times=_env("DIGEST_TIMES", "07:00,19:00") or "07:00,19:00",
-            refresh_interval_minutes=_env_int("REFRESH_INTERVAL_MINUTES", 120),
+            refresh_interval_minutes=_env_int("REFRESH_INTERVAL_MINUTES", 25),
             pending_horizon_days=_env_int("PENDING_HORIZON_DAYS", 14),
             reminders_enabled=_env_bool("REMINDERS_ENABLED", True),
             reminder_horizon_days=_env_int("REMINDER_HORIZON_DAYS", 3),
