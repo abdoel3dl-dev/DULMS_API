@@ -71,6 +71,8 @@ class Settings:
     digest_times: str = "07:00,19:00"
     refresh_interval_minutes: int = 120
     pending_horizon_days: int = 14
+    reminders_enabled: bool = True
+    reminder_horizon_days: int = 3
     dry_run: bool = False
     init_state: bool = False
     force_run: bool = False
@@ -112,6 +114,8 @@ class Settings:
             digest_times=_env("DIGEST_TIMES", "07:00,19:00") or "07:00,19:00",
             refresh_interval_minutes=_env_int("REFRESH_INTERVAL_MINUTES", 120),
             pending_horizon_days=_env_int("PENDING_HORIZON_DAYS", 14),
+            reminders_enabled=_env_bool("REMINDERS_ENABLED", True),
+            reminder_horizon_days=_env_int("REMINDER_HORIZON_DAYS", 3),
             dry_run=_env_bool("DRY_RUN", False),
             init_state=_env_bool("INIT_STATE", False),
             force_run=_env_bool("FORCE_RUN", False),

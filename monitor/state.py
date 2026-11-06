@@ -30,6 +30,7 @@ def default_state() -> Dict[str, Any]:
         "messages": [],
         "warnings": 0,
         "calendar": {},
+        "reminders": {},
         "alerts": {},
         "digest_last_slot": None,
         "next_check_at": None,

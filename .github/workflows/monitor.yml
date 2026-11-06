@@ -94,6 +94,8 @@ jobs:
           DIGEST_TIMES: "07:00,19:00"
           REFRESH_INTERVAL_MINUTES: "120"
           PENDING_HORIZON_DAYS: "14"
+          REMINDERS_ENABLED: "true"
+          REMINDER_HORIZON_DAYS: "3"
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           FORCE_RUN: ${{ inputs.force || 'false' }}
           INIT_STATE: ${{ inputs.init_state || 'false' }}

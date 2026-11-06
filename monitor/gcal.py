@@ -13,6 +13,7 @@ from googleapiclient.errors import HttpError
 
 from .config import Settings
 from .models import AcademicItem
+from .reminders import ReminderSlot
 
 LOGGER = logging.getLogger(__name__)
 
@@ -21,11 +22,9 @@ _PREFIX = {"assignment": "Due", "quiz": "Quiz", "exam": "Exam"}
 # Bump when event layout changes so existing events are patched, not skipped.
 EVENT_VERSION = "3"
 
-_REMINDERS = {
-    "assignment": [1440, 360, 120, 60, 30],
-    "quiz": [120, 60, 30, 10, 0],
-    "exam": [10080, 4320, 1440, 60, 0],
-}
+# The main calendar entry is the final fallback.  The dense escalation is
+# represented by separate reminder events created by ``sync_reminders``.
+_ACTIVE_REMINDERS = [0]
 
 
 def calendar_service(settings: Settings, scopes: Optional[List[str]] = None):
@@ -91,7 +90,7 @@ def _event_body(
     description_lines.append("Source: DULMS Monitor")
 
     overrides = [] if status != "active" else [
-        {"method": "popup", "minutes": minutes} for minutes in _REMINDERS.get(item.kind, [60])
+        {"method": "popup", "minutes": minutes} for minutes in _ACTIVE_REMINDERS
     ]
 
     body: Dict[str, Any] = {
@@ -175,6 +174,118 @@ def sync_calendar(
         except Exception as exc:  # pragma: no cover - defensive
             LOGGER.exception("Unexpected calendar error for %s", item.key)
             result["error"] = str(exc)
+
+    return result
+
+
+def _reminder_body(slot: ReminderSlot, settings: Settings) -> Dict[str, Any]:
+    return {
+        "summary": slot.summary,
+        "description": slot.description,
+        "start": {"dateTime": slot.start.isoformat(), "timeZone": settings.timezone_name},
+        "end": {"dateTime": slot.end.isoformat(), "timeZone": settings.timezone_name},
+        "transparency": "transparent",
+        "visibility": "private",
+        "colorId": "5",
+        "reminders": {"useDefault": False, "overrides": [{"method": "popup", "minutes": 0}]},
+        "extendedProperties": {"private": {"dulmsKey": slot.key, "dulmsReminder": "1"}},
+    }
+
+
+def _slot_start(key: str) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(key.rsplit("|", 1)[1])
+    except (IndexError, ValueError):
+        return None
+
+
+def sync_reminders(
+    slots: List[ReminderSlot],
+    settings: Settings,
+    reminder_state: Dict[str, Dict[str, str]],
+    now: datetime,
+) -> Dict[str, Any]:
+    """Create, patch and retire reminder events so the calendar matches the plan."""
+    result: Dict[str, Any] = {
+        "created": 0,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": 0,
+        "upcoming": len(slots),
+        "error": None,
+    }
+    if not settings.reminders_enabled:
+        result["error"] = "reminders disabled"
+        return result
+    try:
+        service = calendar_service(settings)
+    except Exception as exc:  # pragma: no cover - network/auth failure
+        LOGGER.exception("Google Calendar authentication failed for reminders")
+        result["error"] = f"authentication failed: {exc}"
+        return result
+
+    desired = {slot.key: slot for slot in slots}
+    for key, slot in desired.items():
+        previous = reminder_state.get(key) or {}
+        fingerprint = slot.fingerprint()
+        body = _reminder_body(slot, settings)
+        if previous.get("event_id") and previous.get("fingerprint") == fingerprint:
+            result["unchanged"] += 1
+            continue
+        try:
+            if previous.get("event_id"):
+                try:
+                    service.events().patch(
+                        calendarId=settings.google_calendar_id,
+                        eventId=previous["event_id"],
+                        body=body,
+                    ).execute()
+                    result["updated"] += 1
+                    reminder_state[key] = {"event_id": previous["event_id"], "fingerprint": fingerprint}
+                    continue
+                except HttpError as exc:
+                    if exc.resp.status not in (404, 410):
+                        raise
+                    LOGGER.info("Reminder event %s vanished; recreating", previous["event_id"])
+            created = (
+                service.events()
+                .insert(calendarId=settings.google_calendar_id, body=body)
+                .execute()
+            )
+            reminder_state[key] = {"event_id": created["id"], "fingerprint": fingerprint}
+            result["created"] += 1
+        except HttpError as exc:  # pragma: no cover - API failure
+            LOGGER.error("Reminder sync failed for %s: %s", key, exc)
+            result["error"] = str(exc)
+        except Exception as exc:  # pragma: no cover - defensive
+            LOGGER.exception("Unexpected reminder error for %s", key)
+            result["error"] = str(exc)
+
+    for key in list(reminder_state):
+        if key in desired:
+            continue
+        start = _slot_start(key)
+        if start is None or start <= now:
+            reminder_state.pop(key, None)
+            continue
+        event_id = (reminder_state.get(key) or {}).get("event_id")
+        if event_id:
+            try:
+                service.events().delete(
+                    calendarId=settings.google_calendar_id,
+                    eventId=event_id,
+                ).execute()
+                result["deleted"] += 1
+            except HttpError as exc:  # pragma: no cover - API failure
+                if exc.resp.status not in (404, 410):
+                    LOGGER.error("Reminder delete failed for %s: %s", key, exc)
+                    result["error"] = str(exc)
+                    continue
+            except Exception as exc:  # pragma: no cover - defensive
+                LOGGER.exception("Unexpected reminder delete error for %s", key)
+                result["error"] = str(exc)
+                continue
+        reminder_state.pop(key, None)
 
     return result
 

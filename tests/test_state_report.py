@@ -44,6 +44,7 @@ def test_report_contains_core_sections():
         now=now,
         errors=[],
         calendar_result={"created": 1, "updated": 0, "unchanged": 0},
+        reminder_result={"created": 2, "updated": 0, "unchanged": 1, "deleted": 0, "upcoming": 3},
     )
     assert "DULMS Monitor Report" in report
     assert "PENDING WORK (NOT SUBMITTED)" in report
@@ -53,3 +54,5 @@ def test_report_contains_core_sections():
     assert "ABSENCES" in report
     assert "CSC214: 1 absent of 5 recorded" in report
     assert "GOOGLE CALENDAR" in report
+    assert "REMINDERS (GOOGLE CALENDAR)" in report
+    assert "3 upcoming" in report

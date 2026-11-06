@@ -32,12 +32,12 @@ def test_assignment_event_is_a_thirty_minute_block_ending_at_deadline():
     assert end - start == timedelta(minutes=30)
 
 
-def test_active_assignment_has_escalating_popups():
+def test_active_assignment_has_single_fallback_popup():
     item = _item()
     assert _status(item, NOW) == "active"
     body = _event_body(item, SETTINGS, _event_times(item), NOW)
     assert body["summary"].startswith("Due: ")
-    assert [r["minutes"] for r in body["reminders"]["overrides"]] == [1440, 360, 120, 60, 30]
+    assert [r["minutes"] for r in body["reminders"]["overrides"]] == [0]
     assert "colorId" not in body
 
 
@@ -60,9 +60,9 @@ def test_missed_event_is_red_and_quiet():
     assert body["reminders"]["overrides"] == []
 
 
-def test_quiz_keeps_window_and_quiz_reminders():
+def test_quiz_keeps_window_and_start_popup():
     item = _item(kind="quiz")
     assert _event_times(item) == (item.start, item.end)
     body = _event_body(item, SETTINGS, _event_times(item), NOW)
     assert body["summary"].startswith("Quiz: ")
-    assert [r["minutes"] for r in body["reminders"]["overrides"]] == [120, 60, 30, 10, 0]
+    assert [r["minutes"] for r in body["reminders"]["overrides"]] == [0]

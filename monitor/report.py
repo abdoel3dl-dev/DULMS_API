@@ -46,6 +46,7 @@ def build_report(
     now: datetime,
     errors: Iterable[str] = (),
     calendar_result: Optional[Dict[str, int]] = None,
+    reminder_result: Optional[Dict[str, int]] = None,
     baseline: bool = False,
 ) -> str:
     tz = settings.timezone
@@ -153,6 +154,21 @@ def build_report(
                 f"{calendar_result.get('created', 0)} created, "
                 f"{calendar_result.get('updated', 0)} updated, "
                 f"{calendar_result.get('unchanged', 0)} unchanged."
+            )
+        lines.append("")
+
+    if reminder_result is not None:
+        lines.append("REMINDERS (GOOGLE CALENDAR)")
+        if reminder_result.get("error"):
+            lines.append(f"- Sync failed: {reminder_result['error']}")
+        else:
+            lines.append(
+                "- Scheduled: "
+                f"{reminder_result.get('upcoming', 0)} upcoming; "
+                f"{reminder_result.get('created', 0)} created, "
+                f"{reminder_result.get('updated', 0)} updated, "
+                f"{reminder_result.get('deleted', 0)} removed, "
+                f"{reminder_result.get('unchanged', 0)} unchanged."
             )
         lines.append("")
 

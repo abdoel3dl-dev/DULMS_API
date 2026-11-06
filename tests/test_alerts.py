@@ -95,13 +95,13 @@ def test_quiet_hours_allow_critical_alert():
     assert result.alerts[0].priority == "critical"
 
 
-def test_quiz_day_alerts_every_two_hours():
+def test_quiz_day_alerts_every_three_hours():
     now = _now(10, 0)
     result = _run([_quiz(5)], now=now)
     assert len(result.alerts) == 1
     state = result.states["quiz:q1"]
     next_at = datetime.fromisoformat(state["next_alert_at"])
-    assert next_at == now + timedelta(hours=2)
+    assert next_at == now + timedelta(hours=3)
 
 
 def test_quiz_final_hour_escalates_to_thirty_minutes():

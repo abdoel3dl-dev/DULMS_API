@@ -308,7 +308,7 @@ def _quiz_alerts(
         return
 
     seconds_to_start = (start - now).total_seconds()
-    interval = 2 * HOUR if seconds_to_start > HOUR else 30 * MINUTE
+    interval = 3 * HOUR if seconds_to_start > HOUR else 30 * MINUTE
     priority = "critical" if seconds_to_start <= HOUR else "high"
     stage = "quiz-final-hour" if seconds_to_start <= HOUR else "quiz-day"
     if not _due(state, now, tz):

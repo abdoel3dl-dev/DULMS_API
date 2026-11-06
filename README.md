@@ -93,10 +93,11 @@ You can find more detailed usage examples in the `examples/` directory.
 
 ## Adaptive Monitor (GitHub Actions)
 
-`monitor/` checks DULMS every 30 minutes, sends adaptive WhatsApp alerts, twice-daily
-digests and mirrors academic events to Google Calendar. Most scheduled runs exit in
-seconds through a `next_check_at` gate; a full portal check happens at least every two
-hours, and more often as deadlines approach.
+`monitor/` checks DULMS every 30 minutes, writes adaptive alerts and twice-daily
+digests to the Actions log (WhatsApp is optional), and mirrors academic events to
+Google Calendar. Most scheduled runs exit in seconds through a `next_check_at` gate;
+a full portal check happens at least every two hours, and more often as deadlines
+approach.
 
 What it reports:
 
@@ -115,14 +116,17 @@ Alert policy (Cairo time, per item; stops automatically once DULMS shows a submi
 | Assignment more than 48h away | digest mentions only |
 | 48h / 24h / 12h / 6h zones | every 6h / 3h / 2h / 1h |
 | Final 2 hours | every 30 minutes |
-| Quiz day (before start) | every 2 hours |
+| Quiz day (before start) | every 3 hours |
 | Final hour before a quiz | every 30 minutes |
 | Quiz window open | immediate alert, then quiet |
 | Quiet hours 23:00-06:30 | non-critical alerts deferred to 06:30 |
 
 Google Calendar receives one event per assignment deadline, quiz window and exam plus
-per-event popup reminders (24h/6h/2h/1h/30m for assignments, 2h/1h/30m/10m for quizzes).
-Events are patched in place; submitted work becomes a green `Done:` event with no
+a full set of short reminder events that mirror the escalation above: twice-daily
+07:00/19:00 digests for pending work, 6h/3h/2h/1h/30m assignment reminders, and
+3-hourly/30-minute quiz-day reminders. Reminder events are transparent, patched in
+place, and removed automatically once DULMS reports a submission. The main event keeps
+a single popup as a fallback. Submitted work becomes a green `Done:` event with no
 reminders and missed work a red `MISSED:` event.
 
 ### 1. WhatsApp setup (CallMeBot, free)
@@ -165,6 +169,11 @@ gh secret set GOOGLE_REFRESH_TOKEN
 
 Optionally set the target calendar with a repository variable
 `GOOGLE_CALENDAR_ID` (default: `primary`).
+
+If the logs show `invalid_grant: Token has been expired or revoked`, the refresh token
+has lapsed. This happens after 7 days while the OAuth consent screen is in **Testing**;
+publish it to **In production**, then re-run the helper and update
+`GOOGLE_REFRESH_TOKEN`.
 
 ### 3. Schedule and operations
 

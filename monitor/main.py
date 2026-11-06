@@ -13,10 +13,11 @@ from .alerts import AlertResult, current_digest_slot, evaluate_alerts
 from .config import ConfigError, Settings
 from .dates import from_iso
 from .diff import compute_changes
-from .gcal import sync_calendar
+from .gcal import sync_calendar, sync_reminders
 from .models import AbsenceInfo, AcademicItem, PortalMessage, PortalNotification
 from .notify import NotificationError, build_notifier
 from .portal import Portal
+from .reminders import build_reminders
 from .report import build_alert_text, build_report
 from .state import StateStore, default_state
 
@@ -200,6 +201,47 @@ def run(argv: Optional[List[str]] = None) -> int:
     elif settings.dry_run and calendar_enabled:
         calendar_result = {"created": 0, "updated": 0, "unchanged": 0, "error": "dry run - skipped"}
 
+    reminder_result: Optional[Dict[str, Any]] = None
+    reminder_state: Dict[str, Dict[str, str]] = dict(state.get("reminders") or {})
+    if settings.reminders_enabled and not settings.calendar_configured:
+        reminder_result = {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "deleted": 0,
+            "upcoming": 0,
+            "error": "not configured yet (missing GOOGLE_* secrets)",
+        }
+        errors.append("Reminder calendar not configured; sync skipped.")
+    elif settings.reminders_enabled and calendar_enabled:
+        planned_reminders = build_reminders(items, settings, now)
+        auth_failed = bool(calendar_result and calendar_result.get("error")) and "authentication failed" in str(
+            (calendar_result or {}).get("error")
+        )
+        if settings.dry_run:
+            reminder_result = {
+                "created": 0,
+                "updated": 0,
+                "unchanged": 0,
+                "deleted": 0,
+                "upcoming": len(planned_reminders),
+                "error": "dry run - skipped",
+            }
+        elif auth_failed:
+            reminder_result = {
+                "created": 0,
+                "updated": 0,
+                "unchanged": 0,
+                "deleted": 0,
+                "upcoming": len(planned_reminders),
+                "error": (calendar_result or {}).get("error"),
+            }
+        else:
+            reminder_result = sync_reminders(planned_reminders, settings, reminder_state, now)
+            if reminder_result.get("error"):
+                errors.append(f"Reminders: {reminder_result['error']}")
+            LOGGER.info("Reminder sync: %s", reminder_result)
+
     digest_due = alert_result.digest_due or baseline
     digest_slot = alert_result.digest_slot or (
         current_digest_slot(now, settings).isoformat() if current_digest_slot(now, settings) else None
@@ -223,6 +265,7 @@ def run(argv: Optional[List[str]] = None) -> int:
                 now=now,
                 errors=errors,
                 calendar_result=calendar_result,
+                reminder_result=reminder_result,
                 baseline=baseline,
             )
         )
@@ -262,6 +305,7 @@ def run(argv: Optional[List[str]] = None) -> int:
                     absences_ok,
                     profile,
                     calendar_state,
+                    reminder_state,
                     notifications,
                     messages,
                     notifications_ok,
@@ -286,6 +330,7 @@ def run(argv: Optional[List[str]] = None) -> int:
         absences_ok,
         profile,
         calendar_state,
+        reminder_state,
         notifications,
         messages,
         notifications_ok,
@@ -311,6 +356,7 @@ def _persist(
     absences_ok: bool,
     profile: Dict[str, Any],
     calendar_state: Dict[str, Dict[str, str]],
+    reminder_state: Dict[str, Dict[str, str]],
     notifications: List[PortalNotification],
     messages: List[PortalMessage],
     notifications_ok: bool,
@@ -332,6 +378,7 @@ def _persist(
         state["absences"] = {code: info.to_state() for code, info in absences.items()}
     state["warnings"] = warnings_now
     state["calendar"] = calendar_state
+    state["reminders"] = reminder_state
     state["alerts"] = alert_states
     state["next_check_at"] = next_check_at.isoformat() if next_check_at else None
     state["digest_last_slot"] = digest_slot
