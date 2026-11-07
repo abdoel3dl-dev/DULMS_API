@@ -677,7 +677,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "22 days, 3 hours",
+        "remaining": "22 days, 2 hours",
         "submitted": false
       },
       "end": "2026-11-30T00:00:00+02:00",
@@ -697,7 +697,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "8 days, 3 hours",
+        "remaining": "8 days, 2 hours",
         "submitted": false
       },
       "end": "2026-11-16T00:00:00+02:00",
@@ -982,12 +982,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-11-07T21:32:51.921294+02:00",
+  "last_run": "2026-11-07T22:26:21.139910+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-11-07T21:57:51.921294+02:00",
+  "next_check_at": "2026-11-07T22:51:21.139910+02:00",
   "notifications": [
     "4027630",
     "4026378",
@@ -1025,7 +1025,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 111,
+  "runs": 112,
   "version": 2,
   "warnings": 11
 }
