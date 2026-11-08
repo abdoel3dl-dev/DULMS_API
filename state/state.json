@@ -982,12 +982,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-11-08T19:04:03.028782+02:00",
+  "last_run": "2026-11-08T19:58:02.390013+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-11-08T19:29:03.028782+02:00",
+  "next_check_at": "2026-11-08T20:23:02.390013+02:00",
   "notifications": [
     "4027630",
     "4026378",
@@ -1025,7 +1025,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 127,
+  "runs": 128,
   "version": 2,
   "warnings": 11
 }
