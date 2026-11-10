@@ -677,7 +677,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "19 days, 12 hours",
+        "remaining": "19 days, 11 hours",
         "submitted": false
       },
       "end": "2026-11-30T00:00:00+02:00",
@@ -697,7 +697,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "5 days, 12 hours",
+        "remaining": "5 days, 11 hours",
         "submitted": false
       },
       "end": "2026-11-16T00:00:00+02:00",
@@ -749,14 +749,245 @@
       "title": "assign. 4",
       "uid": "19108",
       "url": "https://dulms.deltauniv.edu.eg/Assignment/AssignmentStudentList"
+    },
+    "quiz:32820": {
+      "course_code": "CSC213",
+      "course_name": "Data Mining and Exploration",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-10-06T20:05:00+03:00",
+      "fingerprint": "39c45159c6e2fdc5e5d17b67b57b7752cf26db33",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 5.0,
+      "start": "2026-10-06T20:00:00+03:00",
+      "title": "Quiz_2",
+      "uid": "32820",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:32958": {
+      "course_code": "AI215",
+      "course_name": "Digital Logic Design",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-10-08T21:15:00+03:00",
+      "fingerprint": "129a6959dda8f1222ce8d69735a85785860035b1",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-10-08T21:00:00+03:00",
+      "title": "Quiz_2",
+      "uid": "32958",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:33471": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 0,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": false
+      },
+      "end": "2026-10-18T22:10:00+03:00",
+      "fingerprint": "ab01ea756f5baf45696aec1d0fab2ab8fb95c14a",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-10-18T22:00:00+03:00",
+      "title": "Quiz_2",
+      "uid": "33471",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34065": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 0,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": false
+      },
+      "end": "2026-10-24T19:07:00+03:00",
+      "fingerprint": "309e5c48cdf3172de08f79409e1c159ba6cd69e9",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-10-24T19:00:00+03:00",
+      "title": "Quiz_5",
+      "uid": "34065",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34379": {
+      "course_code": "AI216",
+      "course_name": "Machine learning and Pattern Recognition",
+      "details": {
+        "attempts": 0,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": false
+      },
+      "end": "2026-10-27T22:05:00+03:00",
+      "fingerprint": "47ccca8621047ba2cb3eba231bf7644401781c3e",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 5.0,
+      "start": "2026-10-27T22:00:00+03:00",
+      "title": "Quiz_13",
+      "uid": "34379",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34628": {
+      "course_code": "CSC214",
+      "course_name": "Computer Networks and Data Communication",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-02T22:50:00+02:00",
+      "fingerprint": "1dbedd2078e1edb2b8fa3b8b46a9682c1ecad79f",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-02T22:45:00+02:00",
+      "title": "Quiz_3",
+      "uid": "34628",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34804": {
+      "course_code": "CSC213",
+      "course_name": "Data Mining and Exploration",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-05T19:35:00+02:00",
+      "fingerprint": "93000efaacd169c6c3dd38a6623e2162b80ef758",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 5.0,
+      "start": "2026-11-05T19:30:00+02:00",
+      "title": "Quiz_6",
+      "uid": "34804",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34852": {
+      "course_code": "AI215",
+      "course_name": "Digital Logic Design",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-03T22:10:00+02:00",
+      "fingerprint": "50d14e5df89049ceb50b07ac3e8a3778e1f2e2b9",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-03T22:00:00+02:00",
+      "title": "Quiz_9",
+      "uid": "34852",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34858": {
+      "course_code": "AI215",
+      "course_name": "Digital Logic Design",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-06T15:40:00+02:00",
+      "fingerprint": "45028c6566af9aec9ba9702523401bf145e9d4b9",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-06T15:30:00+02:00",
+      "title": "Quiz_10",
+      "uid": "34858",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:34948": {
+      "course_code": "CSC213",
+      "course_name": "Data Mining and Exploration",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-03T23:10:00+02:00",
+      "fingerprint": "f26396edce9e1772a7dda113dfc2a278b28b5c6e",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-03T23:00:00+02:00",
+      "title": "Quiz_9",
+      "uid": "34948",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:35200": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 1,
+        "ended": true,
+        "in_progress": false,
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
+      },
+      "end": "2026-11-05T21:45:00+02:00",
+      "fingerprint": "fa899ba771dcae0e3e55fe3ceb9361c78924e6a4",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-11-05T21:30:00+02:00",
+      "title": "Quiz_10",
+      "uid": "35200",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-11-10T12:20:29.932379+02:00",
+  "last_run": "2026-11-10T13:15:31.180833+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-11-10T12:45:29.932379+02:00",
+  "next_check_at": "2026-11-10T13:40:31.180833+02:00",
   "notifications": [
     "4027630",
     "4026378",
@@ -794,7 +1025,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 153,
+  "runs": 154,
   "version": 2,
   "warnings": 11
 }
