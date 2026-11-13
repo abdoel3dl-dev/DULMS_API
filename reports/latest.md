@@ -1,8 +1,8 @@
-DULMS Monitor Report - Thu, 12 Nov 2026 07:44 PM (Cairo)
+DULMS Monitor Report - Fri, 13 Nov 2026 07:50 AM (Cairo)
 Abdelrahman Mohamed Naeem Aladl | 42511119 | Level 2 | Artificial Intelligence | Fall - 2026-2027
 
 PENDING WORK (NOT SUBMITTED)
-- BAS212 - Assignment simplex method - due Mon, 16 Nov 2026 12:00 AM (in 3d 4h)
+- BAS212 - Assignment simplex method - due Mon, 16 Nov 2026 12:00 AM (in 2d 16h)
 
 CHANGES SINCE LAST CHECK
 - No changes.
