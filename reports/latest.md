@@ -1,8 +1,8 @@
-DULMS Monitor Report - Mon, 16 Nov 2026 07:04 PM (Cairo)
+DULMS Monitor Report - Tue, 17 Nov 2026 07:51 AM (Cairo)
 Abdelrahman Mohamed Naeem Aladl | 42511119 | Level 2 | Artificial Intelligence | Fall - 2026-2027
 
 PENDING WORK (NOT SUBMITTED)
-- BAS211 - Project - due Mon, 30 Nov 2026 12:00 AM (in 13d 4h)
+- BAS211 - Project - due Mon, 30 Nov 2026 12:00 AM (in 12d 16h)
 
 CHANGES SINCE LAST CHECK
 - No changes.
@@ -20,13 +20,13 @@ ABSENCES
 - Official absence warnings: 11
 
 GOOGLE CALENDAR
-- Sync failed: authentication failed: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})
+- Sync failed: authentication failed: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})
 
 REMINDERS (GOOGLE CALENDAR)
-- Sync failed: authentication failed: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})
+- Sync failed: authentication failed: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})
 
 WARNINGS
-- Calendar: authentication failed: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})
+- Calendar: authentication failed: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})
 
 --
 Generated automatically by DULMS Monitor.
