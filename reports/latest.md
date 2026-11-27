@@ -1,8 +1,8 @@
-DULMS Monitor Report - Thu, 26 Nov 2026 07:51 PM (Cairo)
+DULMS Monitor Report - Fri, 27 Nov 2026 07:54 AM (Cairo)
 Abdelrahman Mohamed Naeem Aladl | 42511119 | Level 2 | Artificial Intelligence | Fall - 2026-2027
 
 PENDING WORK (NOT SUBMITTED)
-- BAS211 - Project - due Mon, 30 Nov 2026 12:00 AM (in 3d 4h)
+- BAS211 - Project - due Mon, 30 Nov 2026 12:00 AM (in 2d 16h)
 
 CHANGES SINCE LAST CHECK
 - No changes.
