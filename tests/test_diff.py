@@ -61,6 +61,15 @@ def test_grade_posting_detected():
     assert any(change.kind == "grade" for change in changes)
 
 
+def test_new_grades_book_row_detected():
+    changes = _run(
+        grades=[{"key": "grade-1", "values": ["Digital Logic", "18", "20"]}],
+        previous_grades={},
+    )
+    grade_changes = [change for change in changes if change.kind == "grade"]
+    assert grade_changes and "Digital Logic" in grade_changes[0].body
+
+
 def test_deadline_today_is_critical():
     item = _item(end=NOW + timedelta(hours=3))
     changes = _run(items=[item])

@@ -214,6 +214,18 @@ class Portal:
             )
         return items
 
+    def fetch_grades(self) -> List[Dict[str, Any]]:
+        """Read the Grades Book as opaque rows for change detection only."""
+        rows = self.client.get_grades().grades_data
+        result: List[Dict[str, Any]] = []
+        for row in rows or []:
+            values = [str(value).strip() for value in row]
+            if not any(values):
+                continue
+            fingerprint = hashlib.sha1("|".join(values).encode("utf-8")).hexdigest()
+            result.append({"key": fingerprint, "values": values})
+        return result
+
     @staticmethod
     def _flatten_rows(payload: Any) -> List[Dict[str, Any]]:
         rows: List[Dict[str, Any]] = []

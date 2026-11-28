@@ -41,6 +41,7 @@ def build_report(
     semester: str,
     changes: List[Change],
     items: List[AcademicItem],
+    grades: Optional[List[dict]] = None,
     absences: Dict[str, AbsenceInfo],
     warnings: int,
     now: datetime,
@@ -50,6 +51,7 @@ def build_report(
     baseline: bool = False,
 ) -> str:
     tz = settings.timezone
+    grades = grades or []
     lines: List[str] = []
     lines.append(f"DULMS Monitor Report - {format_local(now, tz, '%a, %d %b %Y %I:%M %p')} (Cairo)")
     name = profile.get("name") or "Student"
@@ -105,6 +107,11 @@ def build_report(
         lines.append("- No changes.")
     else:
         lines.append("- Baseline run.")
+    lines.append("")
+
+    lines.append("GRADES BOOK (READ-ONLY)")
+    lines.append(f"- {len(grades)} grade rows currently visible.")
+    lines.append("- New or changed rows are reported above.")
     lines.append("")
 
     nearby = []

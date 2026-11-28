@@ -39,6 +39,8 @@ def compute_changes(
     seen_notifications: Iterable[str],
     messages: List[PortalMessage],
     seen_messages: Iterable[str],
+    grades: Optional[List[dict]] = None,
+    previous_grades: Optional[Dict[str, dict]] = None,
     warnings_now: int,
     warnings_before: int,
     now: datetime,
@@ -47,6 +49,8 @@ def compute_changes(
     baseline: bool,
 ) -> List[Change]:
     changes: List[Change] = []
+    grades = grades or []
+    previous_grades = previous_grades or {}
     seen_notifications = set(seen_notifications)
     seen_messages = set(seen_messages)
     window_end = now + timedelta(days=window_days)
@@ -112,6 +116,19 @@ def compute_changes(
             )
 
     if not baseline:
+        for grade in grades:
+            key = str(grade.get("key") or "")
+            if key and key not in previous_grades:
+                values = " | ".join(str(value) for value in grade.get("values") or [])
+                changes.append(
+                    Change(
+                        kind="grade",
+                        title="New or updated grade posted",
+                        body=values or "Grades Book changed",
+                        severity="high",
+                    )
+                )
+
         for code, absence in absences.items():
             previous = previous_absences.get(code)
             if not previous:

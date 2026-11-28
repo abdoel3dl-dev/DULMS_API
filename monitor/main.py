@@ -134,6 +134,18 @@ def run(argv: Optional[List[str]] = None) -> int:
             for code, data in (state.get("absences") or {}).items()
         }
 
+    previous_grades: Dict[str, Any] = dict(state.get("grades") or {})
+    grades: List[Dict[str, Any]] = []
+    grades_ok = True
+    try:
+        grades = portal.fetch_grades()
+        LOGGER.info("Fetched %s Grades Book rows", len(grades))
+    except Exception as exc:
+        grades_ok = False
+        LOGGER.warning("Grades Book fetch failed: %s", exc)
+        errors.append(f"Grades Book fetch failed: {exc}")
+        grades = list(previous_grades.values())
+
     notifications: List[PortalNotification] = []
     notifications_ok = True
     try:
@@ -164,6 +176,8 @@ def run(argv: Optional[List[str]] = None) -> int:
         seen_notifications=state.get("notifications") or [],
         messages=messages if messages_ok else [],
         seen_messages=state.get("messages") or [],
+        grades=grades,
+        previous_grades=previous_grades,
         warnings_now=warnings_now,
         warnings_before=warnings_before,
         now=now,
@@ -260,6 +274,7 @@ def run(argv: Optional[List[str]] = None) -> int:
                 semester=semester,
                 changes=changes,
                 items=items,
+                grades=grades,
                 absences=absences,
                 warnings=warnings_now,
                 now=now,
@@ -303,6 +318,8 @@ def run(argv: Optional[List[str]] = None) -> int:
                     items,
                     absences,
                     absences_ok,
+                    grades,
+                    grades_ok,
                     profile,
                     calendar_state,
                     reminder_state,
@@ -328,6 +345,8 @@ def run(argv: Optional[List[str]] = None) -> int:
         items,
         absences,
         absences_ok,
+        grades,
+        grades_ok,
         profile,
         calendar_state,
         reminder_state,
@@ -354,6 +373,8 @@ def _persist(
     items: List[AcademicItem],
     absences: Dict[str, AbsenceInfo],
     absences_ok: bool,
+    grades: List[Dict[str, Any]],
+    grades_ok: bool,
     profile: Dict[str, Any],
     calendar_state: Dict[str, Dict[str, str]],
     reminder_state: Dict[str, Dict[str, str]],
@@ -376,6 +397,8 @@ def _persist(
     state["items"] = {item.key: item.to_state() for item in items}
     if absences_ok:
         state["absences"] = {code: info.to_state() for code, info in absences.items()}
+    if grades_ok:
+        state["grades"] = {str(row["key"]): row for row in grades if row.get("key")}
     state["warnings"] = warnings_now
     state["calendar"] = calendar_state
     state["reminders"] = reminder_state
