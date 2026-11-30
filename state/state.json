@@ -3,13 +3,13 @@
     "AI215": {
       "absent": 6,
       "attended": 11,
-      "latest": "2026-11-28T00:00:00+02:00",
+      "latest": "2026-11-30T00:00:00+02:00",
       "name": "Digital Logic Design",
       "ratios": [
-        "4/10",
+        "4/11",
         "2/11"
       ],
-      "unknown": 4
+      "unknown": 5
     },
     "AI216": {
       "absent": 4,
@@ -55,11 +55,12 @@
     },
     "CSC214": {
       "absent": 4,
-      "attended": 9,
-      "latest": "2026-11-26T00:00:00+02:00",
+      "attended": 10,
+      "latest": "2026-11-30T00:00:00+02:00",
       "name": "Computer Networks and Data Communication",
       "ratios": [
-        "2/10"
+        "2/10",
+        "2/11"
       ],
       "unknown": 7
     }
@@ -489,7 +490,7 @@
         "answer_id": 3121812,
         "ended": false,
         "late": true,
-        "remaining": "2 days, 13 hours",
+        "remaining": "2 days, 0 hours",
         "submitted": true
       },
       "end": "2026-12-03T00:00:00+02:00",
@@ -669,7 +670,7 @@
         "answer_id": 3266630,
         "ended": false,
         "late": false,
-        "remaining": "2 days, 13 hours",
+        "remaining": "2 days, 0 hours",
         "submitted": true
       },
       "end": "2026-12-03T00:00:00+02:00",
@@ -1062,7 +1063,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "4 days, 9 hours",
+        "remaining": "3 days, 20 hours",
         "started": false,
         "submitted": false
       },
@@ -1077,12 +1078,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-11-30T11:24:42.873051+02:00",
+  "last_run": "2026-12-01T00:49:23.861445+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-11-30T11:49:42.873051+02:00",
+  "next_check_at": "2026-12-01T06:30:00+02:00",
   "notifications": [
     "4162231",
     "4145982",
@@ -1123,7 +1124,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 435,
+  "runs": 436,
   "version": 2,
   "warnings": 13
 }
