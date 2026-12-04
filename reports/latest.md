@@ -1,7 +1,7 @@
-DULMS ALERT - Sat, 28 Nov 2026 02:40 PM (Cairo)
-- [HIGH] MISSED QUIZ: BAS212 - Quiz_15
-  The quiz window closed and DULMS shows no attempt. Check the portal immediately.
-- [NORMAL] BAS211 - Project due soon
-  Due Mon 30 Nov 12:00 AM (in 1d 9h). Status: not submitted.
+DULMS ALERT - Fri, 04 Dec 2026 09:29 AM (Cairo)
+- [HIGH] Quiz today: CSC214 - Quiz_10
+  Starts 08:00 PM and closes Fri 04 Dec 08:05 PM. Status: not submitted.
+- [HIGH] Quiz today: AI215 - Quiz_16
+  Starts 01:40 PM and closes Fri 04 Dec 01:50 PM. Status: not submitted.
 
 Alerts stop automatically when DULMS records the submission.
