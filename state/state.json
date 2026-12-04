@@ -242,6 +242,17 @@
       "started_sent": false,
       "updated_at": "2026-11-07T06:41:04.380955+02:00"
     },
+    "assignment:19605": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    },
     "quiz:32820": {
       "completed_at": "2026-10-29T14:35:47.160591+03:00",
       "day_sent": false,
@@ -386,15 +397,15 @@
       "updated_at": "2026-11-28T14:40:35.849393+02:00"
     },
     "quiz:35956": {
-      "completed_at": null,
+      "completed_at": "2026-12-05T01:25:21.634515+02:00",
       "day_sent": false,
       "last_alert_at": "2026-12-04T18:20:30.353596+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-12-04T20:01:00+02:00",
+      "next_alert_at": null,
       "stage": "quiz-day",
       "started_sent": false,
-      "updated_at": "2026-12-04T18:20:30.353596+02:00"
+      "updated_at": "2026-12-05T01:25:21.634515+02:00"
     },
     "quiz:36191": {
       "completed_at": "2026-12-04T18:20:30.353596+02:00",
@@ -406,6 +417,39 @@
       "stage": "quiz-day",
       "started_sent": false,
       "updated_at": "2026-12-04T18:20:30.353596+02:00"
+    },
+    "quiz:36254": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    },
+    "quiz:36258": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
+    },
+    "quiz:36259": {
+      "completed_at": null,
+      "day_sent": false,
+      "last_alert_at": null,
+      "live_sent": false,
+      "missed_sent": false,
+      "next_alert_at": null,
+      "stage": null,
+      "started_sent": false,
+      "updated_at": null
     }
   },
   "calendar": {
@@ -739,13 +783,13 @@
       "course_name": "Operations Research",
       "details": {
         "answer_id": 3291620,
-        "ended": true,
+        "ended": false,
         "late": false,
-        "remaining": "0 days, 0 hours",
+        "remaining": "4 days, 23 hours",
         "submitted": true
       },
-      "end": "2026-11-16T00:00:00+02:00",
-      "fingerprint": "91aafbe0e9c41eb828919ec186ba7e39f0721d67",
+      "end": "2026-12-10T00:00:00+02:00",
+      "fingerprint": "5415c635761e68abe509590e6a56bbae3c17b93f",
       "grade": null,
       "kind": "assignment",
       "max_grade": 10.0,
@@ -792,6 +836,26 @@
       "start": "2026-11-05T01:40:00+02:00",
       "title": "assign. 4",
       "uid": "19108",
+      "url": "https://dulms.deltauniv.edu.eg/Assignment/AssignmentStudentList"
+    },
+    "assignment:19605": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "answer_id": null,
+        "ended": false,
+        "late": false,
+        "remaining": "5 days, 18 hours",
+        "submitted": false
+      },
+      "end": "2026-12-10T19:23:00+02:00",
+      "fingerprint": "0b4460efc3d4c19ce1e2bf050e07c0da12d4391f",
+      "grade": null,
+      "kind": "assignment",
+      "max_grade": 10.0,
+      "start": "2026-12-04T19:23:00+02:00",
+      "title": "ass2",
+      "uid": "19605",
       "url": "https://dulms.deltauniv.edu.eg/Assignment/AssignmentStudentList"
     },
     "quiz:32820": {
@@ -1046,37 +1110,16 @@
       "uid": "35861",
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     },
-    "quiz:35900": {
-      "course_code": "BAS212",
-      "course_name": "Operations Research",
-      "details": {
-        "attempts": 0,
-        "ended": true,
-        "in_progress": false,
-        "remaining": "0 days, 0 hours",
-        "started": true,
-        "submitted": false
-      },
-      "end": "2026-11-28T08:10:00+02:00",
-      "fingerprint": "9ca60497b1734cf1303dfc732dc515fcf312afaf",
-      "grade": null,
-      "kind": "quiz",
-      "max_grade": 10.0,
-      "start": "2026-11-28T08:00:00+02:00",
-      "title": "Quiz_15",
-      "uid": "35900",
-      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
-    },
     "quiz:35956": {
       "course_code": "CSC214",
       "course_name": "Computer Networks and Data Communication",
       "details": {
-        "attempts": 0,
-        "ended": false,
+        "attempts": 1,
+        "ended": true,
         "in_progress": false,
-        "remaining": "0 days, 2 hours",
-        "started": false,
-        "submitted": false
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
       },
       "end": "2026-12-04T20:05:00+02:00",
       "fingerprint": "4d49a2a31b60534f11c241ea71bacd0afa8a53a3",
@@ -1108,15 +1151,81 @@
       "title": "Quiz_16",
       "uid": "36191",
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:36254": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 0,
+        "ended": false,
+        "in_progress": false,
+        "remaining": "1 days, 17 hours",
+        "started": false,
+        "submitted": false
+      },
+      "end": "2026-12-06T18:10:00+02:00",
+      "fingerprint": "3a98340496cfa25eec6f5722bdfdc3e9f1dc6d16",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-12-06T18:00:00+02:00",
+      "title": "Quiz_16",
+      "uid": "36254",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:36258": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 0,
+        "ended": false,
+        "in_progress": false,
+        "remaining": "7 days, 17 hours",
+        "started": false,
+        "submitted": false
+      },
+      "end": "2026-12-12T18:10:00+02:00",
+      "fingerprint": "cb282f696d98425f937bd952d184a583a1bd7e11",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-12-12T18:00:00+02:00",
+      "title": "Quiz_17",
+      "uid": "36258",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
+    },
+    "quiz:36259": {
+      "course_code": "BAS212",
+      "course_name": "Operations Research",
+      "details": {
+        "attempts": 0,
+        "ended": false,
+        "in_progress": false,
+        "remaining": "5 days, 17 hours",
+        "started": false,
+        "submitted": false
+      },
+      "end": "2026-12-10T18:10:00+02:00",
+      "fingerprint": "8e7010e9e73e253c7edbbe01ba816e5f6b63607e",
+      "grade": null,
+      "kind": "quiz",
+      "max_grade": 10.0,
+      "start": "2026-12-10T18:00:00+02:00",
+      "title": "Quiz_18",
+      "uid": "36259",
+      "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-12-04T18:20:30.353596+02:00",
+  "last_run": "2026-12-05T01:25:21.634515+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-12-04T18:45:30.353596+02:00",
+  "next_check_at": "2026-12-05T06:30:00+02:00",
   "notifications": [
+    "4213022",
+    "4212510",
+    "4211756",
     "4204384",
     "4185858",
     "4162231",
@@ -1158,7 +1267,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 441,
+  "runs": 442,
   "version": 2,
   "warnings": 11
 }
