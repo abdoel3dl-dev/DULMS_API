@@ -33,14 +33,15 @@
       "unknown": 3
     },
     "BAS212": {
-      "absent": 6,
-      "attended": 9,
+      "absent": 3,
+      "attended": 13,
       "latest": "2026-12-03T00:00:00+02:00",
       "name": "Operations Research",
       "ratios": [
+        "0/11",
         "3/11"
       ],
-      "unknown": 7
+      "unknown": 6
     },
     "CSC213": {
       "absent": 3,
@@ -419,15 +420,15 @@
       "updated_at": "2026-12-04T18:20:30.353596+02:00"
     },
     "quiz:36254": {
-      "completed_at": null,
+      "completed_at": "2026-12-06T21:28:45.153663+02:00",
       "day_sent": false,
       "last_alert_at": "2026-12-06T13:29:27.554809+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": "2026-12-06T16:29:27.554809+02:00",
+      "next_alert_at": null,
       "stage": "quiz-day",
       "started_sent": false,
-      "updated_at": "2026-12-06T13:29:27.554809+02:00"
+      "updated_at": "2026-12-06T21:28:45.153663+02:00"
     },
     "quiz:36258": {
       "completed_at": null,
@@ -685,7 +686,7 @@
         "answer_id": 3248328,
         "ended": false,
         "late": false,
-        "remaining": "4 days, 11 hours",
+        "remaining": "4 days, 3 hours",
         "submitted": true
       },
       "end": "2026-12-11T00:00:00+02:00",
@@ -785,7 +786,7 @@
         "answer_id": 3291620,
         "ended": false,
         "late": false,
-        "remaining": "3 days, 11 hours",
+        "remaining": "3 days, 3 hours",
         "submitted": true
       },
       "end": "2026-12-10T00:00:00+02:00",
@@ -845,7 +846,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "4 days, 6 hours",
+        "remaining": "3 days, 22 hours",
         "submitted": false
       },
       "end": "2026-12-10T19:23:00+02:00",
@@ -1156,12 +1157,12 @@
       "course_code": "BAS212",
       "course_name": "Operations Research",
       "details": {
-        "attempts": 0,
-        "ended": false,
+        "attempts": 1,
+        "ended": true,
         "in_progress": false,
-        "remaining": "0 days, 5 hours",
-        "started": false,
-        "submitted": false
+        "remaining": "0 days, 0 hours",
+        "started": true,
+        "submitted": true
       },
       "end": "2026-12-06T18:10:00+02:00",
       "fingerprint": "3a98340496cfa25eec6f5722bdfdc3e9f1dc6d16",
@@ -1180,7 +1181,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "6 days, 5 hours",
+        "remaining": "6 days, 21 hours",
         "started": false,
         "submitted": false
       },
@@ -1201,7 +1202,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "4 days, 5 hours",
+        "remaining": "4 days, 21 hours",
         "started": false,
         "submitted": false
       },
@@ -1216,12 +1217,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-12-06T13:29:27.554809+02:00",
+  "last_run": "2026-12-06T21:28:45.153663+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-12-06T13:54:27.554809+02:00",
+  "next_check_at": "2026-12-06T21:53:45.153663+02:00",
   "notifications": [
     "4213022",
     "4212510",
@@ -1256,7 +1257,7 @@
   ],
   "pending_report": null,
   "profile": {
-    "absence_warnings": 11.0,
+    "absence_warnings": 9.0,
     "faculty": "Artificial Intelligence",
     "level": 2,
     "name": "Abdelrahman Mohamed Naeem Aladl",
@@ -1267,7 +1268,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 446,
+  "runs": 447,
   "version": 2,
-  "warnings": 11
+  "warnings": 9
 }
