@@ -14,13 +14,13 @@
     "AI216": {
       "absent": 4,
       "attended": 9,
-      "latest": "2026-12-05T00:00:00+02:00",
+      "latest": "2026-12-10T00:00:00+02:00",
       "name": "Machine learning and Pattern Recognition",
       "ratios": [
         "4/12",
-        "0/11"
+        "0/12"
       ],
-      "unknown": 10
+      "unknown": 11
     },
     "BAS211": {
       "absent": 3,
@@ -35,13 +35,13 @@
     "BAS212": {
       "absent": 3,
       "attended": 13,
-      "latest": "2026-12-03T00:00:00+02:00",
+      "latest": "2026-12-10T00:00:00+02:00",
       "name": "Operations Research",
       "ratios": [
-        "0/11",
-        "3/11"
+        "0/12",
+        "3/12"
       ],
-      "unknown": 6
+      "unknown": 8
     },
     "CSC213": {
       "absent": 3,
@@ -257,24 +257,24 @@
     "assignment:19694": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": null,
+      "last_alert_at": "2026-12-10T11:55:25.889676+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": null,
-      "stage": null,
+      "next_alert_at": "2026-12-10T17:55:25.889676+02:00",
+      "stage": "danger-48h",
       "started_sent": false,
-      "updated_at": null
+      "updated_at": "2026-12-10T11:55:25.889676+02:00"
     },
     "assignment:19695": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": null,
+      "last_alert_at": "2026-12-10T11:55:25.889676+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": null,
-      "stage": null,
+      "next_alert_at": "2026-12-10T17:55:25.889676+02:00",
+      "stage": "danger-48h",
       "started_sent": false,
-      "updated_at": null
+      "updated_at": "2026-12-10T11:55:25.889676+02:00"
     },
     "quiz:32820": {
       "completed_at": "2026-10-29T14:35:47.160591+03:00",
@@ -466,13 +466,13 @@
     "quiz:36259": {
       "completed_at": null,
       "day_sent": false,
-      "last_alert_at": null,
+      "last_alert_at": "2026-12-10T11:55:25.889676+02:00",
       "live_sent": false,
       "missed_sent": false,
-      "next_alert_at": null,
-      "stage": null,
+      "next_alert_at": "2026-12-10T14:55:25.889676+02:00",
+      "stage": "quiz-day",
       "started_sent": false,
-      "updated_at": null
+      "updated_at": "2026-12-10T11:55:25.889676+02:00"
     },
     "quiz:36592": {
       "completed_at": "2026-12-09T23:30:14.152952+02:00",
@@ -549,162 +549,7 @@
     }
   },
   "digest_last_slot": "2026-11-27T19:00:00+02:00",
-  "grades": {
-    "0908fb0aba47e673638a5aa848a9d559645ff5bf": {
-      "key": "0908fb0aba47e673638a5aa848a9d559645ff5bf",
-      "values": [
-        "42510338",
-        "محمد أحمد محمد أحمد الهلالي"
-      ]
-    },
-    "1c24761c671519d9f9638c42575f163779f1568d": {
-      "key": "1c24761c671519d9f9638c42575f163779f1568d",
-      "values": [
-        "42511079",
-        "محمد وليد يحى عبدالغنى الصى"
-      ]
-    },
-    "2c30369bb637e59bffa0701038ab603ff0e77ebc": {
-      "key": "2c30369bb637e59bffa0701038ab603ff0e77ebc",
-      "values": [
-        "42511340",
-        "يوسف أشرف محمد أبوالجود"
-      ]
-    },
-    "30f52bf86a03e79cdf1c8518979f2f7e4c1e8b1a": {
-      "key": "30f52bf86a03e79cdf1c8518979f2f7e4c1e8b1a",
-      "values": [
-        "42510220",
-        "احمد وليد عبدالنبي محمد  فرج"
-      ]
-    },
-    "33e9e71753cf19f54565b1ddd7dc72f30d7e628f": {
-      "key": "33e9e71753cf19f54565b1ddd7dc72f30d7e628f",
-      "values": [
-        "4241542",
-        "محمد ابراهيم محمد الجوهري ابراهيم"
-      ]
-    },
-    "3c0bdb044457d13847832fba576584bc0b093173": {
-      "key": "3c0bdb044457d13847832fba576584bc0b093173",
-      "values": [
-        "42511198",
-        "احمد حسام الدين محمود عوض القليني"
-      ]
-    },
-    "40b1342f8bde0e5cd410ca2e4d19eb7f533a8c7b": {
-      "key": "40b1342f8bde0e5cd410ca2e4d19eb7f533a8c7b",
-      "values": [
-        "42511321",
-        "محمود محمد محمود العوضى حسن"
-      ]
-    },
-    "4d8410e6efda2b3ecdfd6fc3736b7848ea0ec5b5": {
-      "key": "4d8410e6efda2b3ecdfd6fc3736b7848ea0ec5b5",
-      "values": [
-        "4241981",
-        "سندس محمد علي عبد الحميد احمد هيكل"
-      ]
-    },
-    "530c6e9ad117f784ee7ce2c5acc30d890998bb27": {
-      "key": "530c6e9ad117f784ee7ce2c5acc30d890998bb27",
-      "values": [
-        "42510088",
-        "انس احمد محمد على يوسف ابو الخير"
-      ]
-    },
-    "553b0aec0a12fcf201db21e2d15273a686381531": {
-      "key": "553b0aec0a12fcf201db21e2d15273a686381531",
-      "values": [
-        "42511296",
-        "عصام حماده فؤاد السيد احمد"
-      ]
-    },
-    "5e211221670517f4ae8729053147bdd2aefecd95": {
-      "key": "5e211221670517f4ae8729053147bdd2aefecd95",
-      "values": [
-        "42510174",
-        "حمزه محمد عباس محمد عيد"
-      ]
-    },
-    "5fd2b4e71e41e4fa12a6fa1a322bcae1571da457": {
-      "key": "5fd2b4e71e41e4fa12a6fa1a322bcae1571da457",
-      "values": [
-        "4241357",
-        "سيف الدين عمرو محمد محمد ابراهيم"
-      ]
-    },
-    "84b48a06f6ce1eb199307aa5c69cc5dcd53623cb": {
-      "key": "84b48a06f6ce1eb199307aa5c69cc5dcd53623cb",
-      "values": [
-        "42510172",
-        "محمد ابراهيم محمد  عبده الشناوي"
-      ]
-    },
-    "8993ea63020cf596d9a51578a313e8df51fa1ef9": {
-      "key": "8993ea63020cf596d9a51578a313e8df51fa1ef9",
-      "values": [
-        "4231105",
-        "باهر مجدى نجيب نقولا نجيب"
-      ]
-    },
-    "8db14e4e4215536ee011fb6734cdf3055906eae4": {
-      "key": "8db14e4e4215536ee011fb6734cdf3055906eae4",
-      "values": [
-        "4231625",
-        "عبد الوهاب عيد رافت الدسوقي"
-      ]
-    },
-    "970b0c5efea217910522be093a8e352216202d60": {
-      "key": "970b0c5efea217910522be093a8e352216202d60",
-      "values": [
-        "42510353",
-        "احمد وليد عبدالله عبدالمنعم العويل"
-      ]
-    },
-    "99f5e54e737a78dba0f8848364ed3c07427ce2b7": {
-      "key": "99f5e54e737a78dba0f8848364ed3c07427ce2b7",
-      "values": [
-        "42510887",
-        "محمود عبد اللطيف محمود عوض"
-      ]
-    },
-    "ab48eb522596a0e9c83ebecce44b15e97580aa29": {
-      "key": "ab48eb522596a0e9c83ebecce44b15e97580aa29",
-      "values": [
-        "4241263",
-        "خالد السعيد ماهر محمد العجمي"
-      ]
-    },
-    "ab8b9dfd8591a987f1c0711057444f12cb004a97": {
-      "key": "ab8b9dfd8591a987f1c0711057444f12cb004a97",
-      "values": [
-        "42511194",
-        "سمير حماده سمير شعبان حسين"
-      ]
-    },
-    "d429ff6005f44dcde57ca743f1a8cc19b39ea56d": {
-      "key": "d429ff6005f44dcde57ca743f1a8cc19b39ea56d",
-      "values": [
-        "42510389",
-        "امينه عبده ابراهيم محمد المتولى"
-      ]
-    },
-    "daabdeb014c503464154a0572622cff7e5af1941": {
-      "key": "daabdeb014c503464154a0572622cff7e5af1941",
-      "values": [
-        "4231001",
-        "محمد ابراهيم محمد يوسف الخشاب"
-      ]
-    },
-    "e33c8ebdc11f727201df24d7cf5abcecebcb8aa4": {
-      "key": "e33c8ebdc11f727201df24d7cf5abcecebcb8aa4",
-      "values": [
-        "42511205",
-        "مصطفى احمد عبدالسلام موسى البلجيهي"
-      ]
-    }
-  },
+  "grades": {},
   "initialized": true,
   "items": {
     "assignment:18118": {
@@ -874,7 +719,7 @@
         "answer_id": 3248328,
         "ended": false,
         "late": false,
-        "remaining": "1 days, 1 hours",
+        "remaining": "0 days, 13 hours",
         "submitted": true
       },
       "end": "2026-12-11T00:00:00+02:00",
@@ -972,9 +817,9 @@
       "course_name": "Operations Research",
       "details": {
         "answer_id": 3291620,
-        "ended": false,
+        "ended": true,
         "late": false,
-        "remaining": "0 days, 1 hours",
+        "remaining": "0 days, 0 hours",
         "submitted": true
       },
       "end": "2026-12-10T00:00:00+02:00",
@@ -1034,7 +879,7 @@
         "answer_id": 3379469,
         "ended": false,
         "late": false,
-        "remaining": "0 days, 20 hours",
+        "remaining": "0 days, 8 hours",
         "submitted": true
       },
       "end": "2026-12-10T19:23:00+02:00",
@@ -1054,7 +899,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "2 days, 1 hours",
+        "remaining": "1 days, 13 hours",
         "submitted": false
       },
       "end": "2026-12-12T00:00:00+02:00",
@@ -1074,7 +919,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "2 days, 1 hours",
+        "remaining": "1 days, 13 hours",
         "submitted": false
       },
       "end": "2026-12-12T00:01:00+02:00",
@@ -1409,7 +1254,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "3 days, 19 hours",
+        "remaining": "2 days, 7 hours",
         "started": false,
         "submitted": false
       },
@@ -1430,7 +1275,7 @@
         "attempts": 0,
         "ended": false,
         "in_progress": false,
-        "remaining": "1 days, 19 hours",
+        "remaining": "0 days, 7 hours",
         "started": false,
         "submitted": false
       },
@@ -1466,12 +1311,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-12-09T23:30:14.152952+02:00",
+  "last_run": "2026-12-10T11:55:25.889676+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-12-10T06:30:00+02:00",
+  "next_check_at": "2026-12-10T12:20:25.889676+02:00",
   "notifications": [
     "4268759",
     "4213022",
@@ -1518,7 +1363,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 454,
+  "runs": 455,
   "version": 2,
   "warnings": 9
 }
