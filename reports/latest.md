@@ -1,7 +1,5 @@
-DULMS ALERT - Fri, 11 Dec 2026 09:57 PM (Cairo)
-- [HIGH] AI215 - Logic Practical PDF due soon
-  Due Sat 12 Dec 12:00 AM (in 2h 2m). Status: not submitted.
-- [HIGH] AI215 - Project Team members due soon
-  Due Sat 12 Dec 12:01 AM (in 2h 3m). Status: not submitted.
+DULMS ALERT - Sat, 12 Dec 2026 12:26 PM (Cairo)
+- [HIGH] Quiz today: BAS212 - Quiz_17
+  Starts 06:00 PM and closes Sat 12 Dec 06:10 PM. Status: not submitted.
 
 Alerts stop automatically when DULMS records the submission.
