@@ -734,9 +734,9 @@
       "course_name": "Operations Research",
       "details": {
         "answer_id": 3198553,
-        "ended": false,
+        "ended": true,
         "late": false,
-        "remaining": "0 days, 2 hours",
+        "remaining": "0 days, 0 hours",
         "submitted": true
       },
       "end": "2026-12-19T00:00:00+02:00",
@@ -754,9 +754,9 @@
       "course_name": "Operations Research",
       "details": {
         "answer_id": 3198557,
-        "ended": false,
+        "ended": true,
         "late": false,
-        "remaining": "0 days, 2 hours",
+        "remaining": "0 days, 0 hours",
         "submitted": true
       },
       "end": "2026-12-19T00:00:00+02:00",
@@ -1036,7 +1036,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "8 days, 1 hours",
+        "remaining": "7 days, 22 hours",
         "submitted": false
       },
       "end": "2026-12-26T23:59:00+02:00",
@@ -1056,7 +1056,7 @@
         "answer_id": null,
         "ended": false,
         "late": false,
-        "remaining": "8 days, 1 hours",
+        "remaining": "7 days, 22 hours",
         "submitted": false
       },
       "end": "2026-12-26T23:59:00+02:00",
@@ -1532,12 +1532,12 @@
       "url": "https://dulms.deltauniv.edu.eg/Quizzes/StudentQuizzes"
     }
   },
-  "last_run": "2026-12-18T22:17:58.847629+02:00",
+  "last_run": "2026-12-19T01:48:18.059105+02:00",
   "messages": [
     "4841",
     "4842"
   ],
-  "next_check_at": "2026-12-18T22:42:58.847629+02:00",
+  "next_check_at": "2026-12-19T06:30:00+02:00",
   "notifications": [
     "4539524",
     "4527705",
@@ -1598,7 +1598,7 @@
     "student_status": 1
   },
   "reminders": {},
-  "runs": 473,
+  "runs": 474,
   "version": 2,
   "warnings": 9
 }
