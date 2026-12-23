@@ -1,5 +1,5 @@
-DULMS ALERT - Tue, 22 Dec 2026 01:56 PM (Cairo)
-- [HIGH] Quiz today: AI215 - Quiz_24
-  Starts 08:00 PM and closes Tue 22 Dec 08:15 PM. Status: not submitted.
+DULMS ALERT - Wed, 23 Dec 2026 01:58 PM (Cairo)
+- [NORMAL] Exam soon: AI215 - Written
+  Starts Thu 24 Dec 11:15 AM in Computer Lab 12 (308)
 
 Alerts stop automatically when DULMS records the submission.
