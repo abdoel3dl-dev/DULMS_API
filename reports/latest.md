@@ -1,5 +1,5 @@
-DULMS ALERT - Sun, 27 Dec 2026 03:48 PM (Cairo)
-- [HIGH] EXAM STARTED: AI216 - Written
-  Started Sun 27 Dec 05:00 PM. Check your exam hall.
+DULMS ALERT - Sat, 02 Jan 2027 10:07 AM (Cairo)
+- [NORMAL] Exam soon: BAS212 - Written
+  Starts Sun 03 Jan 09:15 AM in Hall 1 (107)
 
 Alerts stop automatically when DULMS records the submission.
